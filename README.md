@@ -1,5 +1,7 @@
 # Ginette
 
+<img src="assets/ginette.png" alt="Logo" width="200">
+
 Ginette, ou la "GNet" est une librairie réseau asynchrone, en C.
 Elle supporte le TCP et l'UDP avec la même API !
 
