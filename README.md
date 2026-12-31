@@ -8,6 +8,8 @@ Elle supporte le TCP et l'UDP avec la même API !
 Ce projet est un fork de la [kronknet](https://github.com/kronkorp/kronknet/), que j'ai aussi créé; mais à cause de mes nouvelles considérations concernant l'usage de l'IA générative dans les projets personnels, j'ai décidé de reprendre le projet là où il en était AVANT mon usage irrésponsable de l'IA.
 
 ## Exemple / Usage
+Je n'ai pas encore eu le temps d'écrire l'usage "complet" de la GNet, mais en gros vous créez le serveur, vous lui fournissez 4 callbacks et ça part comme une lettre à la poste
+
 ```c
 WIP
 ```
