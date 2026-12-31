@@ -69,37 +69,41 @@ typedef void (*gnServer_onDestructionHook)(gnServer *server);
 ///////////////////////////////////////////////////////////////////////////////
 typedef struct gnet_server_s {
 
-    gnFlags                 flags;                //!< The flags given at creation
-    gnBool                  running;              //!< Is the server running
-    gnSocket                fd;                   //!< The fd of the server socket
-    struct sockaddr_in      addr;                 //!< The address of the server
     gnPool                  pool;                 //!< The epoll pool of fds to look on
+
+    gnLoggerData            logger;               //!< The logger data
+    char                    ip[INET_ADDRSTRLEN];  //!< The ip as a string
+    struct sockaddr_in      addr;                 //!< The address of the server
+
     void*                   user_ptr;             //!< Data like a struct given by the user
+
+    uint64_t                connection_timeout;   //!< The max seconds the connections can rest withoud sending data (default: UDP = 30,000, TCP = 180,000)
 
     gnServer_OnConnect_t    onConnection;         //!< onConnection callback
     gnServer_OnRead_t       onRead;               //!< onRead callback
     gnServer_OnWrite_t      onWrite;              //!< onWrite callback
     gnServer_OnDisconnect_t onDisconnect;         //!< onDisconnect callback
 
-    char                    ip[INET_ADDRSTRLEN];  //!< The ip as a string
+    gnServer_onPollinHook      onPollinHook;      //!< on pollin hook
+    gnServer_onPolloutHook     onPolloutHook;     //!< on pollout hook
+    gnServer_onCleanupHook     onCleanupHook;     //!< on cleanup hook
+    gnServer_onDestructionHook onDestroyHook;     //!< on destruction hook
 
-    gnLoggerData            logger;               //!< The logger data
-    uint64_t                connection_timeout;   //!< The max seconds the connections can rest withoud sending data (default: UDP = 30,000, TCP = 180,000)
+    gnSocket                fd;                   //!< The fd of the server socket
+    gnFlags                 flags;                //!< The flags given at creation
 
     union {
-
+        
         struct {} on_tcp;  //!< Specific on TCP (maybe later were gonna add smth)
         struct {
 
             gnMap* connections;  //!< The hashmap that contains gnConnections
 
         } on_udp;  //!< Specific on UDP
-
+        
     };  //!< The union to switch between protocols
-    gnServer_onPollinHook      onPollinHook;   //!< on pollin hook
-    gnServer_onPolloutHook     onPolloutHook;  //!< on pollout hook
-    gnServer_onCleanupHook     onCleanupHook;  //!< on cleanup hook
-    gnServer_onDestructionHook onDestroyHook;  //!< on destruction hook
+
+    gnBool                  running;              //!< Is the server running
 
 } gnServer;
 ///////////////////////////////////////////////////////////////////////////////
