@@ -15,7 +15,7 @@
      * @brief Boolean defintion
      */
     //////////////////////////////////////////////////////////////////////////
-    typedef int gnBool;
+    typedef uint8_t gnBool;
     #define gnTrue  1
     #define gnFalse 0
     ///////////////////////////////////////////////////////////////////////////
@@ -24,9 +24,11 @@
     ///////////////////////////////////////////////////////////////////////////
     /**
      * @brief Port defintion
+     *
+     * Max port on linux is 65'635 = MAX_UINT16
     */
     ///////////////////////////////////////////////////////////////////////////
-    typedef unsigned short int gnPort;
+    typedef uint16_t gnPort;
     ///////////////////////////////////////////////////////////////////////////
 
 
@@ -38,11 +40,12 @@
     #ifdef _WIN32
         #define gnSocket SOCKET
     #else
-        #define gnSocket int
+        #define gnSocket int32_t
     #endif /* _WIN32 */
     ///////////////////////////////////////////////////////////////////////////
 
 
+    // TODO: Rework logger & logging
     ///////////////////////////////////////////////////////////////////////////
     /**
      * @brief Log level definition
@@ -57,12 +60,13 @@
         gnLogError,      //!< Level error
         gnLogFatal,      //!< Level fatal
 
-        gnLogNone,       //!< None, but useful to gnow enum size
+        gnLogNone,       //!< None, but useful to know enum size
 
     } gnLogLevel;
     ///////////////////////////////////////////////////////////////////////////
 
 
+    // TODO: Rework flags & modes
     ///////////////////////////////////////////////////////////////////////////
     /**
      * @brief Supported protocol definition
@@ -70,8 +74,8 @@
     ///////////////////////////////////////////////////////////////////////////
     typedef enum gnet_flags_e {
 
-        gnTCP = 0x01,  //!< TCP protocol
-        gnUDP = 0x02,  //!< UDP protocol
+        gnTCP = 0b01,  //!< TCP protocol
+        gnUDP = 0b10,  //!< UDP protocol
 
     } gnFlags;
     ///////////////////////////////////////////////////////////////////////////
