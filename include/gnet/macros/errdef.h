@@ -14,9 +14,7 @@
     #define GNEVTNET   -8
     #define GNEVTARGS -16
 
-    #include <stdio.h>
-    #include <stdlib.h>
-
+    // FIXME: Either remove this macro or use it in the gnet
     #define GN_PANIC(msg) \
     do { \
         fprintf(stderr, "%s:%d: FATAL ERROR: %s\n", __FILE__, __LINE__, msg); \
