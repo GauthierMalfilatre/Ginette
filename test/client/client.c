@@ -1,27 +1,27 @@
-#include "kronknet/client/client.h"
-#include "kronknet/callback/callback.h"
-#include "kronknet/macros/errdef.h"
-#include "kronknet/macros/types.h"
+#include "gnet/client/client.h"
+#include "gnet/callback/callback.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/macros/types.h"
 #include <stddef.h>
 #include <stdio.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <string.h>
 
-int onConnectionCallback([[maybe_unused]] knClient *client)
+int onConnectionCallback([[maybe_unused]] gnClient *client)
 {
     printf("Connected !!\n");
     return KNEVTOK;
 }
 
-int onReadCallback([[maybe_unused]] knClient *client, [[maybe_unused]] const void *data, [[maybe_unused]] size_t size)
+int onReadCallback([[maybe_unused]] gnClient *client, [[maybe_unused]] const void *data, [[maybe_unused]] size_t size)
 {
     printf("%.*s\n", (int)size, (char *)data);
     fflush(stdout);
     return KNEVTOK;
 }
 
-int onDisconnectionCallback([[maybe_unused]] knClient *client)
+int onDisconnectionCallback([[maybe_unused]] gnClient *client)
 {
     printf("\nExiting !!\n");
     return KNEVTOK;
@@ -35,19 +35,19 @@ void set_stdin_nonblocking(void)
 
 int main(void)
 {
-    knClient *client = knClient_create(knTCP);
+    gnClient *client = gnClient_create(gnTCP);
 
     if (!client)
         return 84;
 
-    knClient_setLogLevel(client, knLogTrace);
-    knClient_setLogOutput(client, stdout);
-    knClient_setOnConnect(client, &onConnectionCallback);
-    knClient_setOnRead(client, &onReadCallback);
-    knClient_setOnDisconnect(client, &onDisconnectionCallback);
+    gnClient_setLogLevel(client, gnLogTrace);
+    gnClient_setLogOutput(client, stdout);
+    gnClient_setOnConnect(client, &onConnectionCallback);
+    gnClient_setOnRead(client, &onReadCallback);
+    gnClient_setOnDisconnect(client, &onDisconnectionCallback);
 
-    if (knClient_connect(client, "localhost", 4242) != KNEVTOK) {
-        knClient_destroy(client);
+    if (gnClient_connect(client, "localhost", 4242) != KNEVTOK) {
+        gnClient_destroy(client);
         return 84;
     }
 
@@ -55,9 +55,9 @@ int main(void)
 
     char kbd_buffer[512];
 
-    while (knClient_isRunning(client)) {
+    while (gnClient_isRunning(client)) {
         
-        knClient_runOnce(client, 10);
+        gnClient_runOnce(client, 10);
         memset(kbd_buffer, 0, sizeof(kbd_buffer));
         ssize_t n = read(STDIN_FILENO, kbd_buffer, sizeof(kbd_buffer) - 2);
         if (n > 0) {
@@ -66,10 +66,10 @@ int main(void)
                 kbd_buffer[n] = '\n';
                 n += 1;
             }
-            knClient_sendServer(client, kbd_buffer, n);
+            gnClient_sendServer(client, kbd_buffer, n);
         }
     }
     
-    knClient_destroy(client);
+    gnClient_destroy(client);
     return 0;
 }

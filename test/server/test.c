@@ -4,12 +4,11 @@
 ** File description:
 ** network library in C, for the zappy project
 */
-#include "kronknet/macros/errdef.h"
-#include "kronknet/macros/types.h"
-#include "kronknet/mkn/server.h"
-#include "kronknet/server/server.h"
-#include "kronknet/connection/connection.h"
-#include "kronknet/callback/callback.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/macros/types.h"
+#include "gnet/server/server.h"
+#include "gnet/connection/connection.h"
+#include "gnet/callback/callback.h"
 #include <signal.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -31,7 +30,7 @@ void sigint_handler(int signum)
 typedef struct Player_s
 {
 
-    knConnection *conn;
+    gnConnection *conn;
     int x;
 
 } Player;
@@ -43,9 +42,9 @@ typedef struct World_s {
 
 } World;
 
-int onConnectionCallback([[maybe_unused]] knServer *server, knConnection *conn)
+int onConnectionCallback([[maybe_unused]] gnServer *server, gnConnection *conn)
 {
-    World  *w = knServer_getUserPtr(server);
+    World  *w = gnServer_getUserPtr(server);
     Player *player;
 
     if (!w || w->nplayers >= MAX_PLAYER) {
@@ -57,16 +56,16 @@ int onConnectionCallback([[maybe_unused]] knServer *server, knConnection *conn)
     }
     player->conn = conn;
     player->x = rand() % 255;
-    knConnection_setUserPtr(conn, player);
+    gnConnection_setUserPtr(conn, player);
     w->players[w->nplayers] = player;
     w->nplayers++;
     printf("[%d] Hello guys from callback!!\n", player->x);
     return KNEVTOK;
 }
 
-int onReadCallback([[maybe_unused]] knConnection *conn, const void *str, size_t n)
+int onReadCallback([[maybe_unused]] gnConnection *conn, const void *str, size_t n)
 {
-    Player *player = knConnection_getUserPtr(conn);
+    Player *player = gnConnection_getUserPtr(conn);
 
     if (!player)
         return -1;
@@ -76,14 +75,14 @@ int onReadCallback([[maybe_unused]] knConnection *conn, const void *str, size_t 
     tmp[tmps - 1] = '\0';
     printf("[%d] I received: %.*s\n", player->x, (int)n, (char *)str);
     sprintf(tmp, "Bro really said: %.*s\r\n", (int)tmps, (char *)str);
-    knConnection_send(conn, tmp, tmps);
+    gnConnection_send(conn, tmp, tmps);
     return 0;
 }
 
-int onDisconnectionCallback(knServer *server, knConnection *conn)
+int onDisconnectionCallback(gnServer *server, gnConnection *conn)
 {
-    Player *player = knConnection_getUserPtr(conn);
-    World  *w      = knServer_getUserPtr(server);
+    Player *player = gnConnection_getUserPtr(conn);
+    World  *w      = gnServer_getUserPtr(server);
 
     if (!player || !w)
         return -1;
@@ -111,32 +110,32 @@ __attribute__((constructor)) void set_signal(void)
 
 int main(void)
 {
-    knServer *server = knServer_create(4242, knTCP);
+    gnServer *server = gnServer_create(4242, gnTCP);
     World     world = {{}, 0};
 
-    knServer_setUserPtr(server, &world);
+    gnServer_setUserPtr(server, &world);
 
-    knServer_setLogLevel(server, knLogTrace);
-    knServer_setOnConnect(server, &onConnectionCallback);
-    knServer_setOnRead(server, &onReadCallback);
-    knServer_setOnDisconnect(server, &onDisconnectionCallback);
+    gnServer_setLogLevel(server, gnLogTrace);
+    gnServer_setOnConnect(server, &onConnectionCallback);
+    gnServer_setOnRead(server, &onReadCallback);
+    gnServer_setOnDisconnect(server, &onDisconnectionCallback);
 
-    knServer_setLogLevel(server, knLogTrace);
-    knServer_setLogOutput(server, stdout);
+    gnServer_setLogLevel(server, gnLogTrace);
+    gnServer_setLogOutput(server, stdout);
 
-    knServer_setConnectionTimeout(server, 4000);
+    gnServer_setConnectionTimeout(server, 4000);
 
-    // knServer_run(server);
-    while (knServer_isRunning(server) && keep_running) {
-        knServer_runOnce(server, 2000);
+    // gnServer_run(server);
+    while (gnServer_isRunning(server) && keep_running) {
+        gnServer_runOnce(server, 2000);
         // printf("Update game loop\n");
         for (size_t i = 0; i < world.nplayers; ++i) {
-            printf("Player with fd [%zu] is alive!\n", knConnection_getId(world.players[i]->conn));
+            printf("Player with fd [%zu] is alive!\n", gnConnection_getId(world.players[i]->conn));
         }
     }
     for (size_t i = 0; i < world.nplayers; ++i) {
         free(world.players[i]);
     }
-    knServer_destroy(server);
+    gnServer_destroy(server);
     return 0;
 }

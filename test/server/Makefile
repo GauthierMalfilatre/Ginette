@@ -2,12 +2,12 @@
 ## FREE PROJECT, 2026
 ## KRONKNET
 ## File description:
-## Makefile for kronknet tests
+## Makefile for gnet tests
 ##
 
 SRC = 	test.c
 
-LDFLAGS += -L../../Debug -lkronknet -Wl,-rpath=../../Debug
+LDFLAGS += -L../../Debug -lgnet -Wl,-rpath=../../Debug
 CFLAGS += -I../../include/
 
 OBJ = $(SRC:.c=.o)
