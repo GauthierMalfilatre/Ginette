@@ -12,6 +12,13 @@ Ce projet est un fork de la [kronknet](https://github.com/kronkorp/kronknet/), q
 WIP
 ```
 
+## Feats
+La kronknet est utilisée dans ces projets:
+- [Zappy](https://github.com/GauthierMalfilatre/Zappy/), un projet Epitech
+- [KUGE](https://github.com/kronkorp/KUGE), un moteur de jeu réalisé dans le cadre d'un projet Epitech
+
+Ginette en elle même n'est pas encore utilisée dans des vrais projets...
+
 ## AI policy
 Comme je l'ai dit, ma vision de l'IA générative pour écrire du code n'est pas positive - du moins dans les projets personnels, **faits pour apprendre quelque chose à leur créateur**. C'est pourquoi Ginette a été rebasé sur le dernier commit fait à la main de la kronknet.
 
