@@ -6,3 +6,4 @@
 - [X] Remove doxygen doc
 - [ ] Update tests & examples (re switching to criterion for more suitability ??)
 - [X] Change API (knXxx -> gnXxx)
+- [ ] Change repo organization inside src/ and include/ : maybe a shared/ alongside of server/ & src/ ?
