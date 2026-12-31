@@ -7,12 +7,13 @@
 #ifndef GNET_ERRDEF_H
     #define GNET_ERRDEF_H
 
-    #define GNEVTOK     0
-    #define GNEVTERR   -1
-    #define GNEVTMEM   -2
-    #define GNEVTKICK  -4
-    #define GNEVTNET   -8
-    #define GNEVTARGS -16
+    // FIXME: Change the names of codes ? "evt" is not really accurate
+    #define GNEVTOK     0  //!< Everythink is OK
+    #define GNEVTERR    1  //!< Generic error
+    #define GNEVTMEM    2  //!< Memory error (allocation failed ...)
+    #define GNEVTKICK   3  //!< Error caused by a client -> kicking the client is needed
+    #define GNEVTNET    4  //!< Network error
+    #define GNEVTARGS   5  //!< Args error (bad arguments, not enough arguments ...)
 
     // FIXME: Either remove this macro or use it in the gnet
     #define GN_PANIC(msg) \
