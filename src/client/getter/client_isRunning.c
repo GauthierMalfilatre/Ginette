@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Run the client
 */
@@ -9,7 +9,7 @@
 #include "../client.h"
 #include "gnet/macros/types.h"
 
-KN_API
+GN_API
 gnBool gnClient_isRunning(
     gnClient *client
 )

@@ -1,26 +1,26 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Error codes and utility macros.
 */
-#ifndef KRONKNET_ERRDEF_H
-    #define KRONKNET_ERRDEF_H
+#ifndef GNET_ERRDEF_H
+    #define GNET_ERRDEF_H
 
-    #define KNEVTOK     0
-    #define KNEVTERR   -1
-    #define KNEVTMEM   -2
-    #define KNEVTKICK  -4
-    #define KNEVTNET   -8
-    #define KNEVTARGS -16
+    #define GNEVTOK     0
+    #define GNEVTERR   -1
+    #define GNEVTMEM   -2
+    #define GNEVTKICK  -4
+    #define GNEVTNET   -8
+    #define GNEVTARGS -16
 
     #include <stdio.h>
     #include <stdlib.h>
 
-    #define KN_PANIC(msg) \
+    #define GN_PANIC(msg) \
     do { \
         fprintf(stderr, "%s:%d: FATAL ERROR: %s\n", __FILE__, __LINE__, msg); \
         abort(); \
     } while (0)
 
-#endif /* KRONKNET_ERRDEF_H */
+#endif /* GNET_ERRDEF_H */

@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Set onDisconection callback
 */
@@ -9,15 +9,15 @@
 #include "gnet/client/client.h"
 #include "../client.h"
 
-KN_API
+GN_API
 int gnClient_setOnDisconnect(
     gnClient *client,
     gnClient_OnDisconnect_t callback
 )
 {
     if (!client) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
     client->onDisconnect = callback;
-    return KNEVTOK;
+    return GNEVTOK;
 }

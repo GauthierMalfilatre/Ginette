@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Send message to a connection
 */
@@ -16,7 +16,7 @@
 #include <sys/socket.h>
 #include <sys/types.h>
 
-KN_API
+GN_API
 int gnConnection_udpSendHook(
     gnConnection *conn,
     const void *data,
@@ -30,8 +30,8 @@ int gnConnection_udpSendHook(
     ssize_t written = sendto(conn->fd, data, size, 0, (struct sockaddr *)&conn->addr, conn->addr_length);
 
     if (written == -1 && errno != EAGAIN && errno != EWOULDBLOCK) {
-        return KNEVTKICK;
+        return GNEVTKICK;
     }
     gnConnection_setEvents(conn, EPOLLOUT | EPOLLIN);
-    return KNEVTOK;
+    return GNEVTOK;
 }

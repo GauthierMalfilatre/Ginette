@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Init poolfd
 */
@@ -16,20 +16,20 @@ int gnPool_init(
 )
 {
     if (!pool) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
     pool->count = 0;
     pool->size = 1;
     pool->conns = calloc(pool->size, sizeof(gnConnection *));
     if (!pool->conns) {
-        return KNEVTMEM;
+        return GNEVTMEM;
     }
     pool->conns[0] = NULL;
     pool->epollfd = epoll_create1(EPOLL_CLOEXEC);
     if (pool->epollfd == -1) {
         free(pool->conns);
         pool->conns = NULL;
-        return KNEVTNET;
+        return GNEVTNET;
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }

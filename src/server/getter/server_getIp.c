@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Get the ip of the server (but useless asf)
 */
@@ -9,7 +9,7 @@
 #include "gnet/server/server.h"
 #include "../server.h"
 
-KN_API
+GN_API
 const char *gnServer_getIp(
     const gnServer *server
 )

@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Create the server
 */
@@ -12,7 +12,7 @@
 #include <stdlib.h>
 #include "../server.h"
 
-KN_API
+GN_API
 gnServer *gnServer_create(
     gnPort port,
     gnFlags flags
@@ -23,7 +23,7 @@ gnServer *gnServer_create(
     if (!server) {
         return NULL;
     }
-    if (gnServer_init(server, port, flags) != KNEVTOK) {
+    if (gnServer_init(server, port, flags) != GNEVTOK) {
         gnServer_destroy(server);
         return NULL;
     }

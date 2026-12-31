@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Get logging data
 */
@@ -9,7 +9,7 @@
 #include "../client.h"
 #include "gnet/macros/types.h"
 
-KN_API
+GN_API
 gnLogLevel gnClient_getLogLevel(
     const gnClient *client
 )
@@ -20,7 +20,7 @@ gnLogLevel gnClient_getLogLevel(
     return client->logger.log_level;
 }
 
-KN_API
+GN_API
 FILE* gnClient_getLogOutput(
     const gnClient *client
 )

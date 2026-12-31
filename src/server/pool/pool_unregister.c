@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Unregister an fd for the server's epoll
 */
@@ -19,14 +19,14 @@ int gnPool_unregister(
 )
 {
     if (!pool || fd == -1) {
-        return KNEVTERR;
+        return GNEVTERR;
     }
     for (size_t i = 0; i < pool->count; ++i) {
         if (pool->conns[i] && pool->conns[i]->fd == fd) {
             return gnPool_unregisterAtIndex(pool, i);
         }
     }
-    return KNEVTERR;
+    return GNEVTERR;
 }
 
 int gnPool_unregisterAtIndex(
@@ -35,7 +35,7 @@ int gnPool_unregisterAtIndex(
 )
 {
     if (!pool || index == -1UL || index >= pool->count) {
-        return KNEVTERR;
+        return GNEVTERR;
     }
     if (pool->conns[index] && pool->conns[index]->fd != -1) {
         epoll_ctl(pool->epollfd, EPOLL_CTL_DEL, pool->conns[index]->fd, NULL);
@@ -43,5 +43,5 @@ int gnPool_unregisterAtIndex(
     pool->conns[index] = pool->conns[pool->count - 1];
     pool->conns[pool->count - 1] = NULL;
     pool->count--;
-    return KNEVTOK;
+    return GNEVTOK;
 }

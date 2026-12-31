@@ -1,6 +1,6 @@
 ##
 ## FREE PROJECT, 2026
-## KRONKNET
+## KRONGNET
 ## File description:
 ## Makefile for gnet tests
 ##

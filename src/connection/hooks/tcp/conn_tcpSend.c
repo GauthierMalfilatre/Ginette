@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Send message to a connection
 */
@@ -16,7 +16,7 @@
 #include <sys/socket.h>
 #include <sys/types.h>
 
-KN_API
+GN_API
 int gnConnection_tcpSendHook(
     gnConnection *conn,
     const void *data,
@@ -28,22 +28,22 @@ int gnConnection_tcpSendHook(
         written = send(conn->fd, data, size, MSG_NOSIGNAL);
         if (written > 0) {
             if ((size_t)written == size) {
-                return KNEVTOK;
+                return GNEVTOK;
             }
         } else if (written == -1) {
             if (errno != EAGAIN && errno != EWOULDBLOCK) {
-                return KNEVTKICK;
+                return GNEVTKICK;
             }
             written = 0;
         }
     }
     size_t remaining = size - written;
     if (gnRBuff_remaining(conn->out_buff) < remaining) {
-        return KNEVTKICK;
+        return GNEVTKICK;
     }
     if (gnRBuff_push(conn->out_buff, data + written, remaining) == -1) {
-        return KNEVTERR;
+        return GNEVTERR;
     }
     gnConnection_setEvents(conn, EPOLLOUT | EPOLLIN);
-    return KNEVTOK;
+    return GNEVTOK;
 }

@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Initialize client structure
 */
@@ -40,9 +40,9 @@ int gnClient_init(
 )
 {
     if (!client) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
     __gnClient_initStatic(client);
     client->flags = flags;
-    return KNEVTOK;
+    return GNEVTOK;
 }

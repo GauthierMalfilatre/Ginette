@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Run the client
 */
@@ -22,10 +22,10 @@ static int __gnClient_onPollout(
     gnClient *client
 )
 {
-    uint8_t kronkbuffer[KNBUFFSIZ] = {};
+    uint8_t kronkbuffer[GNBUFFSIZ] = {};
     size_t usage = gnRBuff_usage(client->buff);
 
-    if (usage == 0) return KNEVTOK;
+    if (usage == 0) return GNEVTOK;
 
     gnInfo(client->logger, "Attempting to send some data from ring buffer");
     gnRBuff_peek(client->buff, kronkbuffer, usage);
@@ -41,11 +41,11 @@ static int __gnClient_onPollout(
     } else {
         gnWarn(client->logger, "Failed to send data or buffer full, remaining: %zu bytes.", gnRBuff_usage(client->buff));
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }
 
-KN_API
-KN_HOT
+GN_API
+GN_HOT
 int gnClient_runOnce(
     gnClient *client,
     ssize_t timeout
@@ -55,7 +55,7 @@ int gnClient_runOnce(
     int status = 0;
 
     if (!client) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
     p = (struct pollfd){client->fd, client->events, 0};
     if (!gnRBuff_isEmpty(client->buff)) {
@@ -63,7 +63,7 @@ int gnClient_runOnce(
     }
     status = poll(&p, 1, timeout);
     if (status == -1) {
-        return KNEVTNET;
+        return GNEVTNET;
     }
     if (p.revents & POLLIN) {
         gnInfo(client->logger, "Data received");
@@ -77,12 +77,12 @@ int gnClient_runOnce(
             client->onDisconnect(client);
         }
         client->running = false;
-        return KNEVTKICK;
+        return GNEVTKICK;
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }
 
-KN_API
+GN_API
 int gnClient_run(
     gnClient *client
 )
@@ -90,18 +90,18 @@ int gnClient_run(
     int res;
 
     if (!client) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
     gnInfo(client->logger, "Cient (mode=%s) running",
         (client->flags & gnTCP) ? "TCP" : "UDP");
     while (client->running) {
         res = gnClient_runOnce(client, -1);
-        if (res == KNEVTKICK) {
+        if (res == GNEVTKICK) {
             break;
         }
-        if (res != KNEVTOK) {
-            return KNEVTERR;
+        if (res != GNEVTOK) {
+            return GNEVTERR;
         }
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }

@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Server tcp pollin hook
 */
@@ -21,28 +21,28 @@ static int __gnServer_accept(
     gnConnection *newConn = NULL;
 
     if (!server)
-        return KNEVTARGS;
+        return GNEVTARGS;
     newConn = gnConnection_accept(server);
     if (!newConn)
-        return KNEVTERR;
+        return GNEVTERR;
     gnInfo(server->logger, "Connection [%d] from %s:%d", newConn->fd, newConn->ip, newConn->port);
-    if (gnPool_registerFd(&server->pool, newConn->fd, newConn, EPOLLIN) != KNEVTOK) {
+    if (gnPool_registerFd(&server->pool, newConn->fd, newConn, EPOLLIN) != GNEVTOK) {
             gnError(server->logger, "Connection [%d]: failed to add to pool", newConn->fd);
             gnConnection_destroy(newConn);
-            return KNEVTERR;
+            return GNEVTERR;
     }
     gnInfo(server->logger, "Connection [%d]: added to pool", newConn->fd);
     if (server->onConnection) {
         switch (server->onConnection(server, newConn)) {
-            case KNEVTOK:
+            case GNEVTOK:
                 break;
             default:
                 gnError(server->logger, "Connection [%d]: Error on \"onConnection\" callback", newConn->fd);
                 gnServer_kick(server, newConn);
-                return KNEVTKICK;
+                return GNEVTKICK;
         }
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }
 
 static int __gnServer_receiveData(
@@ -50,10 +50,10 @@ static int __gnServer_receiveData(
     gnConnection *conn
 )
 {
-    uint8_t kronkbuffer[KNBUFFSIZ] = {0};
+    uint8_t kronkbuffer[GNBUFFSIZ] = {0};
 
     if (!server || !conn) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
     ssize_t reads = recv(conn->fd, kronkbuffer, sizeof(kronkbuffer), 0);
     if (reads > 0) {
@@ -64,14 +64,14 @@ static int __gnServer_receiveData(
         }
     } else if (reads == 0) {
         gnError(server->logger, "Connection [%d]: connection lost", conn->id);
-        return KNEVTKICK;
+        return GNEVTKICK;
     } else {
         if (errno != EAGAIN && errno != EWOULDBLOCK) {
             gnError(server->logger, "Connection [%d]: connection lost", conn->id);
-            return KNEVTKICK;
+            return GNEVTKICK;
         }
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }
 
 
@@ -82,21 +82,21 @@ int gnServer_tcpPollinHook(
 {
     if (!conn) {
         gnInfo(server->logger, "New connection request received");
-        if (__gnServer_accept(server) != KNEVTOK) {
+        if (__gnServer_accept(server) != GNEVTOK) {
             gnError(server->logger, "Connection request declined");
         }
     } else {
         gnInfo(server->logger, "Data received");
         switch (__gnServer_receiveData(server, conn)) {
-            case KNEVTERR:
+            case GNEVTERR:
                 gnError(server->logger, "Connection [%d]: Error while receiving data", conn->id);
                 break;
-            case KNEVTKICK:
+            case GNEVTKICK:
                 gnServer_kick(server, conn);
-                return KNEVTKICK;
+                return GNEVTKICK;
             default:
                 break;
         }
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }

@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Create gnMap
 */
@@ -10,7 +10,7 @@
 #include <stdlib.h>
 #include "hashmap.h"
 
-KN_API
+GN_API
 gnMap* gnMap_create(
     gnMapHash hashFunc,
     size_t length

@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Set onConnect callback (for client)
 */
@@ -9,15 +9,15 @@
 #include "gnet/callback/callback.h"
 #include "../client.h"
 
-KN_API
+GN_API
 int gnClient_setOnConnect(
     gnClient *client,
     gnClient_OnConnect_t callback
 )
 {
     if (!client) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
     client->onConnection = callback;
-    return KNEVTOK;
+    return GNEVTOK;
 }

@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Server udp pollout hook
 */
@@ -25,7 +25,7 @@ typedef struct {
 } gnPolloutContext;
 
 static void __pollout(
-    uint64_t key KN_UNUSED,
+    uint64_t key GN_UNUSED,
     void* value,
     void* arg
 )
@@ -33,7 +33,7 @@ static void __pollout(
     gnConnection *conn = (gnConnection *)value;
     gnPolloutContext *ctx = (gnPolloutContext *)arg;
     gnServer* server = ctx->server;
-    uint8_t tmp[KNBUFFSIZ] = {};
+    uint8_t tmp[GNBUFFSIZ] = {};
     size_t usage = gnRBuff_usage(conn->out_buff);
 
     if (usage == 0)
@@ -59,17 +59,17 @@ static void __pollout(
 
 int gnServer_udpPolloutHook(
     gnServer* server,
-    gnConnection *evtconn KN_UNUSED
+    gnConnection *evtconn GN_UNUSED
 )
 {
     gnPolloutContext ctx = { .server = server, .packets_remaining = false };
 
     if (!server->on_udp.connections) {
-        return KNEVTOK;
+        return GNEVTOK;
     }
     gnMap_foreach(server->on_udp.connections, &__pollout, &ctx);
     if (!ctx.packets_remaining) {
         gnPool_modifyFd(&server->pool, server->fd, NULL, EPOLLIN);
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }

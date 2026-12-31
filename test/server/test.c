@@ -48,11 +48,11 @@ int onConnectionCallback([[maybe_unused]] gnServer *server, gnConnection *conn)
     Player *player;
 
     if (!w || w->nplayers >= MAX_PLAYER) {
-        return KNEVTKICK;
+        return GNEVTKICK;
     }
     player = malloc(sizeof(Player));
     if (!player) {
-        return KNEVTMEM;
+        return GNEVTMEM;
     }
     player->conn = conn;
     player->x = rand() % 255;
@@ -60,7 +60,7 @@ int onConnectionCallback([[maybe_unused]] gnServer *server, gnConnection *conn)
     w->players[w->nplayers] = player;
     w->nplayers++;
     printf("[%d] Hello guys from callback!!\n", player->x);
-    return KNEVTOK;
+    return GNEVTOK;
 }
 
 int onReadCallback([[maybe_unused]] gnConnection *conn, const void *str, size_t n)

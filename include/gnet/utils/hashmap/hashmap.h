@@ -1,11 +1,11 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
-** Header file for KRONKNET, a simple ring-buffer library in C.
+** Header file for GNET, a simple ring-buffer library in C.
 */
-#ifndef KRONKNET_HASHMAP_H
-    #define KRONKNET_HASHMAP_H
+#ifndef GNET_HASHMAP_H
+    #define GNET_HASHMAP_H
     #include "gnet/macros/optimization.h"
     #include <stddef.h>
     #include <stdint.h>
@@ -53,7 +53,7 @@ typedef void (*gnMapFunction)(uint64_t key, void* value, void* param);
  * @return     Returns the hashed key
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API uint64_t gnMap_basicHash(uint64_t key);
+GN_API uint64_t gnMap_basicHash(uint64_t key);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -66,7 +66,7 @@ KN_API uint64_t gnMap_basicHash(uint64_t key);
  * @return          the newly created gnMap*, or NULL if error occurs
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API gnMap* gnMap_create(gnMapHash hashFunc, size_t length);
+GN_API gnMap* gnMap_create(gnMapHash hashFunc, size_t length);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -77,7 +77,7 @@ KN_API gnMap* gnMap_create(gnMapHash hashFunc, size_t length);
  * @param map  The map to destroy
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void gnMap_destroy(gnMap* map);
+GN_API void gnMap_destroy(gnMap* map);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -92,7 +92,7 @@ KN_API void gnMap_destroy(gnMap* map);
  * @return        -1 on error, 0 otherwise
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int gnMap_insert(gnMap* map, uint64_t key, void *value, gnMapDeleter deleter);
+GN_API int gnMap_insert(gnMap* map, uint64_t key, void *value, gnMapDeleter deleter);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -107,7 +107,7 @@ KN_API int gnMap_insert(gnMap* map, uint64_t key, void *value, gnMapDeleter dele
  * @return     -1 on error, 0 otherwise
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int gnMap_delete(gnMap* map, uint64_t key);
+GN_API int gnMap_delete(gnMap* map, uint64_t key);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -120,7 +120,7 @@ KN_API int gnMap_delete(gnMap* map, uint64_t key);
  * @return     the void* value if found, NULL otherwise
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void* gnMap_search(const gnMap* map, uint64_t key);
+GN_API void* gnMap_search(const gnMap* map, uint64_t key);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -133,7 +133,7 @@ KN_API void* gnMap_search(const gnMap* map, uint64_t key);
  * @param args      The arg to give at each value
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void gnMap_foreach(const gnMap* map, gnMapFunction function, void* arg);
+GN_API void gnMap_foreach(const gnMap* map, gnMapFunction function, void* arg);
 ///////////////////////////////////////////////////////////////////////////////
 
-#endif /* KRONKNET_HASHMAP_H */
+#endif /* GNET_HASHMAP_H */

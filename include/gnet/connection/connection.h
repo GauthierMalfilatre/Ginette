@@ -1,11 +1,11 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Connection public API.
 */
-#ifndef KRONKNET_CONNECTION_H
-    #define KRONKNET_CONNECTION_H
+#ifndef GNET_CONNECTION_H
+    #define GNET_CONNECTION_H
     #include "gnet/macros/optimization.h"
     #include "gnet/macros/types.h"
     #include <stddef.h>
@@ -22,7 +22,7 @@ typedef struct gnet_connection_s gnConnection;
  * @return The number of bytes sent on success, -1 on failure.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int gnConnection_send(gnConnection *conn, const void *data, size_t size);
+GN_API int gnConnection_send(gnConnection *conn, const void *data, size_t size);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -34,7 +34,7 @@ KN_API int gnConnection_send(gnConnection *conn, const void *data, size_t size);
  * @return The stored user pointer.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void *gnConnection_getUserPtr(const gnConnection *conn);
+GN_API void *gnConnection_getUserPtr(const gnConnection *conn);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -46,7 +46,7 @@ KN_API void *gnConnection_getUserPtr(const gnConnection *conn);
  * @param data The new user pointer.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void gnConnection_setUserPtr(gnConnection *conn, void *data);
+GN_API void gnConnection_setUserPtr(gnConnection *conn, void *data);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -58,7 +58,7 @@ KN_API void gnConnection_setUserPtr(gnConnection *conn, void *data);
  * @return The connection identifier.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API size_t gnConnection_getId(const gnConnection *conn);
+GN_API size_t gnConnection_getId(const gnConnection *conn);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -70,7 +70,7 @@ KN_API size_t gnConnection_getId(const gnConnection *conn);
  * @return The remote IP address string.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API const char *gnConnection_getIp(const gnConnection *conn);
+GN_API const char *gnConnection_getIp(const gnConnection *conn);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -82,7 +82,7 @@ KN_API const char *gnConnection_getIp(const gnConnection *conn);
  * @return The remote port.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API gnPort gnConnection_getPort(const gnConnection *conn);
+GN_API gnPort gnConnection_getPort(const gnConnection *conn);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -93,7 +93,7 @@ KN_API gnPort gnConnection_getPort(const gnConnection *conn);
  * @param conn The connection to disconnect.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void gnConnection_disconnect(gnConnection *conn);
+GN_API void gnConnection_disconnect(gnConnection *conn);
 ///////////////////////////////////////////////////////////////////////////////
 
-#endif /* KRONKNET_CONNECTION_H */
+#endif /* GNET_CONNECTION_H */

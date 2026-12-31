@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Is the server running ??
 */
@@ -9,7 +9,7 @@
 #include <stdbool.h>
 #include "../server.h"
 
-KN_API
+GN_API
 gnBool gnServer_isRunning(
     const gnServer *server
 )

@@ -1,11 +1,11 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
-** Header file for KRONKNET, a simple ring-buffer library in C.
+** Header file for GNET, a simple ring-buffer library in C.
 */
-#ifndef KRONKNET_RBUFF_H
-    #define KRONKNET_RBUFF_H
+#ifndef GNET_RBUFF_H
+    #define GNET_RBUFF_H
     #include "gnet/macros/optimization.h"
     #include "gnet/macros/types.h"
     #include <stddef.h>
@@ -22,26 +22,26 @@ typedef struct gnet_ring_buffer_s gnRBuff;
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
-* @brief       Create an KRONKNET ring buffer with the given size
+* @brief       Create an GNET ring buffer with the given size
 *
 * @param size  The size of the buffer. /!\Must be a power of 2/!\
 * @return      The allocated gnRBuff instance, or NULL if an error occurs.
 */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API gnRBuff *gnRBuff_create(size_t size);
+GN_API gnRBuff *gnRBuff_create(size_t size);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
-* @brief       Initialize an KRONKNET ring buffer
+* @brief       Initialize an GNET ring buffer
 *
 * @param buff  The gnRBuff instance to initialize.
 * @param size  The size of the buffer. /!\Must be a power of 2/!\
 * @return      0 on success, -1 otherwise, and errno set.
 */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int gnRBuff_init(gnRBuff *buff, size_t size);
+GN_API int gnRBuff_init(gnRBuff *buff, size_t size);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -53,7 +53,7 @@ KN_API int gnRBuff_init(gnRBuff *buff, size_t size);
 * @return      Returns nothing.
 */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void gnRBuff_destroy(gnRBuff *buff);
+GN_API void gnRBuff_destroy(gnRBuff *buff);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -65,7 +65,7 @@ KN_API void gnRBuff_destroy(gnRBuff *buff);
 * @return      Returns nothing
 */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void gnRBuff_clean(gnRBuff *buff);
+GN_API void gnRBuff_clean(gnRBuff *buff);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -77,7 +77,7 @@ KN_API void gnRBuff_clean(gnRBuff *buff);
 * @return      The remaining size.
 */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API size_t gnRBuff_remaining(const gnRBuff *buff);
+GN_API size_t gnRBuff_remaining(const gnRBuff *buff);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -89,13 +89,13 @@ KN_API size_t gnRBuff_remaining(const gnRBuff *buff);
 * @return      The using size.
 */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API size_t gnRBuff_usage(const gnRBuff *buff);
+GN_API size_t gnRBuff_usage(const gnRBuff *buff);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
-* @brief       Push data into KRONKNET ring buffer
+* @brief       Push data into GNET ring buffer
 *
 * @param buff  The ring buffer in which the data will be push
 * @param src   The ptr to the memory zone to copy into the ring buffer
@@ -103,13 +103,13 @@ KN_API size_t gnRBuff_usage(const gnRBuff *buff);
 * @return      The size write on success, -1 otherwise
 */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API ssize_t gnRBuff_push(gnRBuff *buff, const uint8_t *src, size_t size);
+GN_API ssize_t gnRBuff_push(gnRBuff *buff, const uint8_t *src, size_t size);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
-* @brief       Read data from an KRONKNET ring buffer
+* @brief       Read data from an GNET ring buffer
 *
 * @param buff  The ring buffer from which the datas will be pop
 * @param dest  The ptr to the memory zone to write the data
@@ -117,13 +117,13 @@ KN_API ssize_t gnRBuff_push(gnRBuff *buff, const uint8_t *src, size_t size);
 * @return      The size read on success, -1 otherwise
 */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API ssize_t gnRBuff_pop(gnRBuff *buff, uint8_t *dest, size_t size);
+GN_API ssize_t gnRBuff_pop(gnRBuff *buff, uint8_t *dest, size_t size);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
-* @brief       Peek data from an KRONKNET ring buffer without consuming it
+* @brief       Peek data from an GNET ring buffer without consuming it
 *
 * @details     Copies 'size' bytes from the ring buffer into 'dest' without
 *              advancing the internal reader pointer. The data remains 
@@ -135,7 +135,7 @@ KN_API ssize_t gnRBuff_pop(gnRBuff *buff, uint8_t *dest, size_t size);
 * @return      The size peeked on success, -1 otherwise (sets errno)
 */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API ssize_t gnRBuff_peek(const gnRBuff *buff, uint8_t *dest, size_t size);
+GN_API ssize_t gnRBuff_peek(const gnRBuff *buff, uint8_t *dest, size_t size);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -147,7 +147,7 @@ KN_API ssize_t gnRBuff_peek(const gnRBuff *buff, uint8_t *dest, size_t size);
 * @return      Is the buffer empty
 */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API gnBool gnRBuff_isEmpty(const gnRBuff *buff);
+GN_API gnBool gnRBuff_isEmpty(const gnRBuff *buff);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -161,7 +161,7 @@ KN_API gnBool gnRBuff_isEmpty(const gnRBuff *buff);
 * @return      -1 is none is found, else the index of the beggining of data
 */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API ssize_t gnRBuff_find(const gnRBuff *buff, const uint8_t *data, size_t size);
+GN_API ssize_t gnRBuff_find(const gnRBuff *buff, const uint8_t *data, size_t size);
 ///////////////////////////////////////////////////////////////////////////////
 
-#endif /* KRONKNET_RBUFF_H */
+#endif /* GNET_RBUFF_H */

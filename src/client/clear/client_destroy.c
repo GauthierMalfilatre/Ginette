@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Destroy client structure
 */
@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include "../client.h"
 
-KN_API
+GN_API
 void gnClient_destroy(
     gnClient *client
 )

@@ -1,11 +1,11 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Server struct definition
 */
-#ifndef KRONKNET_SERVER_IMPL_H
-    #define KRONKNET_SERVER_IMPL_H
+#ifndef GNET_SERVER_IMPL_H
+    #define GNET_SERVER_IMPL_H
     #include "gnet/callback/callback.h"
     #include "gnet/macros/types.h"
     #include <stdbool.h>
@@ -16,7 +16,7 @@
     #include "gnet/macros/types.h"
     #include "../utils/logger/logger.h"
 
-    #define KN_MAX_EVENTS 1024  //!< Max events returned by one epoll_wait
+    #define GN_MAX_EVENTS 1024  //!< Max events returned by one epoll_wait
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
@@ -24,7 +24,7 @@
  *
  * @note  conn is the epoll data.ptr: NULL means the server socket.
  *        conn does not serve in UDP mode
- * @return KNEVTKICK if conn has been kicked (and destroyed)
+ * @return GNEVTKICK if conn has been kicked (and destroyed)
  */
 ///////////////////////////////////////////////////////////////////////////////
 typedef int (*gnServer_onPollinHook)(gnServer *server, gnConnection *conn);
@@ -137,4 +137,4 @@ int gnServer_init(gnServer *server, gnPort port, gnFlags flags);
 void gnServer_clear(gnServer *server);
 ///////////////////////////////////////////////////////////////////////////////
 
-#endif /* KRONKNET_SERVER_IMPL_H */
+#endif /* GNET_SERVER_IMPL_H */

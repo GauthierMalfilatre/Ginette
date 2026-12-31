@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Get the ip of the server (but useless asf)
 */
@@ -11,7 +11,7 @@
 #include <netinet/in.h>
 #include "../server.h"
 
-KN_API
+GN_API
 gnPort gnServer_getPort(
     const gnServer *server
 )

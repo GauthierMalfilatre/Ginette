@@ -1,11 +1,11 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Private logger definition
 */
-#ifndef KRONKNET_LOGGER_H
-    #define KRONKNET_LOGGER_H
+#ifndef GNET_LOGGER_H
+    #define GNET_LOGGER_H
     #include <stdbool.h>
     #include <stdio.h>
     #include "gnet/macros/types.h"
@@ -19,7 +19,7 @@ typedef struct gnet_logger_data_s {
 
 void gnLogger_log(gnLoggerData *data, gnLogLevel _type, const char *_file, int _line, const char * restrict _fmt, ...);
 
-#ifndef KNDEBUG
+#ifndef GNDEBUG
     #define gnTrace(data, fmt, ...) gnLogger_log(&data, gnLogTrace, NULL, 0, fmt, ##__VA_ARGS__)
     #define gnDebug(data, fmt, ...) gnLogger_log(&data, gnLogDebug, NULL, 0, fmt, ##__VA_ARGS__)
     #define gnInfo(data, fmt, ...) gnLogger_log(&data, gnLogInfo,  NULL, 0, fmt, ##__VA_ARGS__)
@@ -33,6 +33,6 @@ void gnLogger_log(gnLoggerData *data, gnLogLevel _type, const char *_file, int _
     #define gnWarn(data, fmt, ...) gnLogger_log(&data, gnLogWarn,  __FILE__, __LINE__, fmt, ##__VA_ARGS__)
     #define gnError(data, fmt, ...) gnLogger_log(&data, gnLogError, __FILE__, __LINE__, fmt, ##__VA_ARGS__)
     #define gnFatal(data, fmt, ...) gnLogger_log(&data, gnLogFatal, __FILE__, __LINE__, fmt, ##__VA_ARGS__)
-#endif /* KNDEBUG */
+#endif /* GNDEBUG */
 
-#endif /* KRONKNET_LOGGER_H */
+#endif /* GNET_LOGGER_H */

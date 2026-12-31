@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Init the server
 */
@@ -8,7 +8,7 @@
 #include "gnet/server/server.h"
 #include "../server.h"
 
-KN_API
+GN_API
 void *gnServer_getUserPtr(
     gnServer *server
 )

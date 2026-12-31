@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Delete data into gnMap
 */
@@ -28,7 +28,7 @@ static void __gnMapNode_delete(
     free(node);
 }
 
-KN_API
+GN_API
 int gnMap_delete(
     gnMap *map,
     uint64_t key

@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Accept a new connection
 */
@@ -65,7 +65,7 @@ gnConnection *gnConnection_create(
     __gnConnection_statics(conn);
     __gnConnection_hooks(conn);
     inet_ntop(AF_INET, &conn->addr.sin_addr, conn->ip, INET_ADDRSTRLEN);
-    conn->out_buff = gnRBuff_create(KNBUFFSIZ);
+    conn->out_buff = gnRBuff_create(GNBUFFSIZ);
     if (!conn->out_buff) {
         gnConnection_destroy(conn);
         return NULL;

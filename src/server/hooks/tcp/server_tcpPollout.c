@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Server tcp pollout hook
 */
@@ -16,7 +16,7 @@ int gnServer_tcpPolloutHook(
     gnConnection *conn
 )
 {
-    uint8_t tmp[KNBUFFSIZ] = {};
+    uint8_t tmp[GNBUFFSIZ] = {};
     size_t usage = gnRBuff_usage(conn->out_buff);
 
     gnInfo(server->logger, "Connection [%d]: Attempting to send some data", conn->id);
@@ -34,5 +34,5 @@ int gnServer_tcpPolloutHook(
     } else {
         gnError(server->logger, "Connection [%d]: Failed to send data, remaining: %zu bytes.", conn->id, gnRBuff_remaining(conn->out_buff));
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }

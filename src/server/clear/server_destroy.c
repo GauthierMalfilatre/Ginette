@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Destroy the server
 */
@@ -9,7 +9,7 @@
 #include <unistd.h>
 #include "../server.h"
 
-KN_API
+GN_API
 void gnServer_destroy(
     gnServer *server
 )

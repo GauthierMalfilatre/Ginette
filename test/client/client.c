@@ -11,20 +11,20 @@
 int onConnectionCallback([[maybe_unused]] gnClient *client)
 {
     printf("Connected !!\n");
-    return KNEVTOK;
+    return GNEVTOK;
 }
 
 int onReadCallback([[maybe_unused]] gnClient *client, [[maybe_unused]] const void *data, [[maybe_unused]] size_t size)
 {
     printf("%.*s\n", (int)size, (char *)data);
     fflush(stdout);
-    return KNEVTOK;
+    return GNEVTOK;
 }
 
 int onDisconnectionCallback([[maybe_unused]] gnClient *client)
 {
     printf("\nExiting !!\n");
-    return KNEVTOK;
+    return GNEVTOK;
 }
 
 void set_stdin_nonblocking(void)
@@ -46,7 +46,7 @@ int main(void)
     gnClient_setOnRead(client, &onReadCallback);
     gnClient_setOnDisconnect(client, &onDisconnectionCallback);
 
-    if (gnClient_connect(client, "localhost", 4242) != KNEVTOK) {
+    if (gnClient_connect(client, "localhost", 4242) != GNEVTOK) {
         gnClient_destroy(client);
         return 84;
     }

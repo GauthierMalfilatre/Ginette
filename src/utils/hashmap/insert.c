@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Create gnMap
 */
@@ -50,7 +50,7 @@ static void __gnMap_overwrite(
     node->deleter = deleter;
 }
 
-KN_API
+GN_API
 int gnMap_insert(
     gnMap *map,
     uint64_t key,

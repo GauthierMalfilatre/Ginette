@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Init the server
 */
@@ -9,7 +9,7 @@
 #include "gnet/macros/optimization.h"
 #include "gnet/utils/monotonic.h"
 
-KN_API
+GN_API
 void gnServer_setConnectionTimeout(gnServer *server, timestamp time)
 {
     if (!server) {

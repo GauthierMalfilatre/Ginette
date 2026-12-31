@@ -1,8 +1,8 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
-** Destroy an KRONKNET buffer
+** Destroy an GNET buffer
 */
 #include "gnet/utils/rbuff/rbuff.h"
 #include "stdlib.h"

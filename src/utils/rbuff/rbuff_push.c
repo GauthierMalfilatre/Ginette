@@ -1,8 +1,8 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
-** Push datas into KRONKNET ring buffer
+** Push datas into GNET ring buffer
 */
 #include "gnet/utils/rbuff/rbuff.h"
 #include <string.h>

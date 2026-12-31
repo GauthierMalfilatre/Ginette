@@ -1,17 +1,17 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
-** Header file for KRONKNET, a simple ring-buffer library in C.
+** Header file for GNET, a simple ring-buffer library in C.
 */
-#ifndef KRONKNET_RBUFF_IMPL_H
-    #define KRONKNET_RBUFF_IMPL_H
+#ifndef GNET_RBUFF_IMPL_H
+    #define GNET_RBUFF_IMPL_H
     #include <stddef.h>
     #include <stdint.h>
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @struct  KRONKNET ring buffer structure. Store informations.
+ * @struct  GNET ring buffer structure. Store informations.
  *
  * @note   Instead of doing '%' to gnow the position on the circular buffer,
  *         we can use '&' since the size will be a power of 2. 
@@ -28,4 +28,4 @@ typedef struct gnet_ring_buffer_s {
 } gnRBuff;
 ///////////////////////////////////////////////////////////////////////////////
 
-#endif /* KRONKNET_RBUFF_IMPL_H */
+#endif /* GNET_RBUFF_IMPL_H */

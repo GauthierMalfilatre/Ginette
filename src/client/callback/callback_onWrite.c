@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Set onWrite callback
 */
@@ -9,15 +9,15 @@
 #include "gnet/client/client.h"
 #include "../client.h"
 
-KN_API
+GN_API
 int gnClient_setOnWrite(
     gnClient *client,
     gnClient_OnWrite_t callback
 )
 {
     if (!client) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
     client->onWrite = callback;
-    return KNEVTOK;
+    return GNEVTOK;
 }

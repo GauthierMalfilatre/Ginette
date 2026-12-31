@@ -1,11 +1,11 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Connection struct definition
 */
-#ifndef KRONKNET_CONNECTION_IMPL_H
-    #define KRONKNET_CONNECTION_IMPL_H
+#ifndef GNET_CONNECTION_IMPL_H
+    #define GNET_CONNECTION_IMPL_H
     #include "gnet/callback/callback.h"
     #include "gnet/macros/types.h"
     #include "gnet/utils/rbuff/rbuff.h"
@@ -56,4 +56,4 @@ gnConnection *gnConnection_create(const struct sockaddr_in* addr, gnFlags flags)
 
 int gnConnection_setEvents(gnConnection *conn, uint32_t events);
 
-#endif /* KRONKNET_CONNECTION_IMPL_H */
+#endif /* GNET_CONNECTION_IMPL_H */

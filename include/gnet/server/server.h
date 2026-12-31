@@ -1,11 +1,11 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Server struct definition
 */
-#ifndef KRONKNET_SERVER_H
-    #define KRONKNET_SERVER_H
+#ifndef GNET_SERVER_H
+    #define GNET_SERVER_H
     #include "gnet/callback/callback.h"
     #include "gnet/macros/types.h"
     #include "gnet/macros/optimization.h"
@@ -30,7 +30,7 @@ typedef struct gnet_server_s gnServer;
  * @return The allocated server, or NULL on failure.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API gnServer* gnServer_create(gnPort port, gnFlags flags);
+GN_API gnServer* gnServer_create(gnPort port, gnFlags flags);
 ///////////////////////////////////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -40,7 +40,7 @@ KN_API gnServer* gnServer_create(gnPort port, gnFlags flags);
  * @param server The server to destroy.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void      gnServer_destroy(gnServer *server);
+GN_API void      gnServer_destroy(gnServer *server);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -53,7 +53,7 @@ KN_API void      gnServer_destroy(gnServer *server);
  * @return 0 on success, -1 on failure.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int gnServer_runOnce(gnServer *server, ssize_t timeoutMs);
+GN_API int gnServer_runOnce(gnServer *server, ssize_t timeoutMs);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -65,7 +65,7 @@ KN_API int gnServer_runOnce(gnServer *server, ssize_t timeoutMs);
  * @return 0 on success, -1 on failure.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int gnServer_run(gnServer *server);
+GN_API int gnServer_run(gnServer *server);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -77,7 +77,7 @@ KN_API int gnServer_run(gnServer *server);
  * @return gnTrue if the server is running, gnFalse otherwise.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API gnBool gnServer_isRunning(const gnServer *server);
+GN_API gnBool gnServer_isRunning(const gnServer *server);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -88,7 +88,7 @@ KN_API gnBool gnServer_isRunning(const gnServer *server);
  * @param server The server to stop.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void gnServer_stop(gnServer *server);
+GN_API void gnServer_stop(gnServer *server);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -100,7 +100,7 @@ KN_API void gnServer_stop(gnServer *server);
  * @param level The new logging level.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void gnServer_setLogLevel(gnServer *server, gnLogLevel level);
+GN_API void gnServer_setLogLevel(gnServer *server, gnLogLevel level);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -112,7 +112,7 @@ KN_API void gnServer_setLogLevel(gnServer *server, gnLogLevel level);
  * @param output The output stream to use.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void gnServer_setLogOutput(gnServer *server, FILE *output);
+GN_API void gnServer_setLogOutput(gnServer *server, FILE *output);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -124,7 +124,7 @@ KN_API void gnServer_setLogOutput(gnServer *server, FILE *output);
  * @return The current logging output stream.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API FILE*      gnServer_getLogOutput(const gnServer *server);
+GN_API FILE*      gnServer_getLogOutput(const gnServer *server);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -136,7 +136,7 @@ KN_API FILE*      gnServer_getLogOutput(const gnServer *server);
  * @return The current logging level.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API gnLogLevel gnServer_getLogLevel(const gnServer *server);
+GN_API gnLogLevel gnServer_getLogLevel(const gnServer *server);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -148,7 +148,7 @@ KN_API gnLogLevel gnServer_getLogLevel(const gnServer *server);
  * @return The stored user pointer.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void *gnServer_getUserPtr(gnServer *server);
+GN_API void *gnServer_getUserPtr(gnServer *server);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -160,7 +160,7 @@ KN_API void *gnServer_getUserPtr(gnServer *server);
  * @param user_ptr The user pointer to store.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void  gnServer_setUserPtr(gnServer *server, void *user_ptr);
+GN_API void  gnServer_setUserPtr(gnServer *server, void *user_ptr);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -172,7 +172,7 @@ KN_API void  gnServer_setUserPtr(gnServer *server, void *user_ptr);
  * @return The bound IP address string.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API const char* gnServer_getIp(const gnServer *server);
+GN_API const char* gnServer_getIp(const gnServer *server);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -184,7 +184,7 @@ KN_API const char* gnServer_getIp(const gnServer *server);
  * @return The bound port.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API gnPort      gnServer_getPort(const gnServer *server);
+GN_API gnPort      gnServer_getPort(const gnServer *server);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -193,7 +193,7 @@ KN_API gnPort      gnServer_getPort(const gnServer *server);
  * @brief Set the callback used when a connection is accepted.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int gnServer_setOnConnect(gnServer *server, gnServer_OnConnect_t callback);
+GN_API int gnServer_setOnConnect(gnServer *server, gnServer_OnConnect_t callback);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -202,7 +202,7 @@ KN_API int gnServer_setOnConnect(gnServer *server, gnServer_OnConnect_t callback
  * @brief Set the callback used when data is received from a connection.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int gnServer_setOnRead(gnServer *server, gnServer_OnRead_t callback);
+GN_API int gnServer_setOnRead(gnServer *server, gnServer_OnRead_t callback);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -211,7 +211,7 @@ KN_API int gnServer_setOnRead(gnServer *server, gnServer_OnRead_t callback);
  * @brief Set the callback used when data is written to a connection.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int gnServer_setOnWrite(gnServer *server, gnServer_OnWrite_t callback);
+GN_API int gnServer_setOnWrite(gnServer *server, gnServer_OnWrite_t callback);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -220,7 +220,7 @@ KN_API int gnServer_setOnWrite(gnServer *server, gnServer_OnWrite_t callback);
  * @brief Set the callback used when a connection is disconnected.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int gnServer_setOnDisconnect(gnServer *server, gnServer_OnDisconnect_t callback);
+GN_API int gnServer_setOnDisconnect(gnServer *server, gnServer_OnDisconnect_t callback);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -229,7 +229,7 @@ KN_API int gnServer_setOnDisconnect(gnServer *server, gnServer_OnDisconnect_t ca
  * @brief Set about xxx ms the server will kick connections that don't have send message
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void gnServer_setConnectionTimeout(gnServer *server, timestamp time);
+GN_API void gnServer_setConnectionTimeout(gnServer *server, timestamp time);
 ///////////////////////////////////////////////////////////////////////////////
 
-#endif /* KRONKNET_SERVER_H */
+#endif /* GNET_SERVER_H */

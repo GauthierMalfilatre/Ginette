@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Stop the server
 */
@@ -9,7 +9,7 @@
 #include "gnet/macros/optimization.h"
 #include <stdbool.h>
 
-KN_API
+GN_API
 void gnServer_stop(
     gnServer *server
 )

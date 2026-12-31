@@ -1,11 +1,11 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Pool of epoll watched fds struct definition
 */
-#ifndef KRONKNET_POOL_H
-    #define KRONKNET_POOL_H
+#ifndef GNET_POOL_H
+    #define GNET_POOL_H
     #include <stddef.h>
     #include <stdint.h>
     #include <sys/socket.h>
@@ -114,4 +114,4 @@ int gnPool_init(gnPool *pool);
 void gnPool_clear(gnPool *pool);
 ///////////////////////////////////////////////////////////////////////////////
 
-#endif /* KRONKNET_POOL_H */
+#endif /* GNET_POOL_H */

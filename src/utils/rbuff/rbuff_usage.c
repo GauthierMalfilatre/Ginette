@@ -1,8 +1,8 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
-** Get using space from the KRONKNET ring buffer
+** Get using space from the GNET ring buffer
 */
 #include "gnet/utils/rbuff/rbuff.h"
 #include <stddef.h>

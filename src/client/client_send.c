@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Send data to server
 */
@@ -17,7 +17,7 @@
 #include "gnet/client/client.h"
 #include "client.h"
 
-KN_API
+GN_API
 int gnClient_sendServer(
     gnClient *client,
     const void *data,
@@ -25,7 +25,7 @@ int gnClient_sendServer(
 )
 {
     if (!client || !data || size == 0) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
     ssize_t written = 0;
     const uint8_t *byte_ptr = (const uint8_t *)data;
@@ -33,31 +33,31 @@ int gnClient_sendServer(
         // A datagram is sent whole, now, or dropped when the socket is full (see gnConnection_udpSendHook)
         written = send(client->fd, data, size, MSG_NOSIGNAL);
         if (written == -1 && errno != EAGAIN && errno != EWOULDBLOCK) {
-            return KNEVTKICK;
+            return GNEVTKICK;
         }
-        return KNEVTOK;
+        return GNEVTOK;
     }
     if (gnRBuff_isEmpty(client->buff)) {
         written = send(client->fd, data, size, MSG_NOSIGNAL);
         if (written > 0) {
             if ((size_t)written == size) {
-                return KNEVTOK;
+                return GNEVTOK;
             }
         } else if (written == -1) {
             if (errno != EAGAIN && errno != EWOULDBLOCK)  {
-                return KNEVTKICK;
+                return GNEVTKICK;
             }
             written = 0;
         }
     }
     size_t remaining = size - written;
     if (gnRBuff_remaining(client->buff) < remaining) {
-        return KNEVTKICK;
+        return GNEVTKICK;
     }
     if (gnRBuff_push(client->buff, byte_ptr + written, remaining) == -1) {
-        return KNEVTERR;
+        return GNEVTERR;
     }
     
     client->events |= POLLOUT;
-    return KNEVTOK;
+    return GNEVTOK;
 }

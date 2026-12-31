@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Get id of a connection
 */
@@ -8,7 +8,7 @@
 #include <stddef.h>
 #include "../connection.h"
 
-KN_API
+GN_API
 size_t gnConnection_getId(
     const gnConnection *conn
 )

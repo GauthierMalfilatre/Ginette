@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** et client data
 */
@@ -10,7 +10,7 @@
 #include <stdbool.h>
 #include "../client.h"
 
-KN_API
+GN_API
 void gnClient_close(
     gnClient *client
 )

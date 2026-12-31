@@ -1,42 +1,42 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Portability macros for compiler-specific attributes.
 */
 
-#ifndef KRONKNET_MACROS_OPTIMIZATION_H
-    #define KRONKNET_MACROS_OPTIMIZATION_H
+#ifndef GNET_MACROS_OPTIMIZATION_H
+    #define GNET_MACROS_OPTIMIZATION_H
 
     // FIXME: Add Windows support when the platform is targeted.
     // #if defined(_WIN32) || defined(__CYGWIN__)
-    //     #ifdef KRONKNET_BUILD_DLL
-    //         #define KN_API __declspec(dllexport)
+    //     #ifdef GNET_BUILD_DLL
+    //         #define GN_API __declspec(dllexport)
     //     #else
-    //         #define KN_API __declspec(dllimport)
+    //         #define GN_API __declspec(dllimport)
     //     #endif
     #if defined(__GNUC__) && (__GNUC__ >= 4) || defined(__has_attribute) && __has_attribute(visibility)
-        #define KN_API __attribute__((visibility("default")))
+        #define GN_API __attribute__((visibility("default")))
     #else
-        #define KN_API
+        #define GN_API
     #endif
 
     #if defined(__GNUC__) && (__GNUC__ >= 4) || defined(__has_attribute) && __has_attribute(unused)
-        #define KN_UNUSED __attribute__((unused))
+        #define GN_UNUSED __attribute__((unused))
     #else
-        #define KN_UNUSED
+        #define GN_UNUSED
     #endif
 
     #if defined(__GNUC__) && (__GNUC__ >= 4) || defined(__has_attribute) && __has_attribute(hot)
-        #define KN_HOT __attribute__((hot))
+        #define GN_HOT __attribute__((hot))
     #else
-        #define KN_HOT
+        #define GN_HOT
     #endif
 
     #if defined(__GNUC__) && (__GNUC__ >= 4) || defined(__has_attribute) && __has_attribute(cold)
-        #define KN_COLD __attribute__((cold))
+        #define GN_COLD __attribute__((cold))
     #else
-        #define KN_COLD
+        #define GN_COLD
     #endif
 
-#endif /* KRONKNET_MACROS_OPTIMIZATION_H */
+#endif /* GNET_MACROS_OPTIMIZATION_H */

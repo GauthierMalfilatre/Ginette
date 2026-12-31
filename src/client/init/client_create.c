@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Create client structure
 */
@@ -15,7 +15,7 @@
 #include "../client.h"
 #include "gnet/macros/types.h"
 
-KN_API
+GN_API
 gnClient *gnClient_create(
     gnFlags flags
 )
@@ -26,7 +26,7 @@ gnClient *gnClient_create(
     if (!client) {
         return NULL;
     }
-    if (gnClient_init(client, flags) != KNEVTOK) {
+    if (gnClient_init(client, flags) != GNEVTOK) {
         gnClient_destroy(client);
         return NULL;
     }

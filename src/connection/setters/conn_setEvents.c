@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Send message to a connection
 */
@@ -18,13 +18,13 @@ int gnConnection_setEvents(
     struct epoll_event ev;
 
     if (!conn) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
     // NOTE: In UDP, conn->fd is the server socket, so data.ptr stays NULL
     ev.events = events;
     ev.data.ptr = (conn->flags & gnUDP) ? NULL : conn;
     if (epoll_ctl(conn->epollfd, EPOLL_CTL_MOD, conn->fd, &ev) == -1) {
-        return KNEVTNET;
+        return GNEVTNET;
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }

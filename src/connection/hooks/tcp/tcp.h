@@ -1,13 +1,13 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Server struct definition
 */
-#ifndef KRONKNET_CONNECTION_TCP_H
-    #define KRONKNET_CONNECTION_TCP_H
+#ifndef GNET_CONNECTION_TCP_H
+    #define GNET_CONNECTION_TCP_H
     #include "../../connection.h"
 
 int gnConnection_tcpSendHook(gnConnection *conn, const void *data, size_t size);
 
-#endif /* KRONKNET_CONNECTION_TCP_H */
+#endif /* GNET_CONNECTION_TCP_H */

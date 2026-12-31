@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Set onRead callback
 */
@@ -9,14 +9,14 @@
 #include "gnet/server/server.h"
 #include "../server.h"
 
-KN_API
+GN_API
 int gnServer_setOnRead(
     gnServer *server,
     gnServer_OnRead_t callback)
 {
     if (!server) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
     server->onRead = callback;
-    return KNEVTOK;
+    return GNEVTOK;
 }

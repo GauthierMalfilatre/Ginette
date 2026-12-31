@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Get server logs related
 */
@@ -10,7 +10,7 @@
 #include "../server.h"
 #include <stdio.h>
 
-KN_API
+GN_API
 gnLogLevel gnServer_getLogLevel(
     const gnServer *server
 )

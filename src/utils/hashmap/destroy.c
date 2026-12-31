@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Destroy hashmap
 */
@@ -26,7 +26,7 @@ static void __gnMap_destroyBucket(
     free(node);
 }
 
-KN_API
+GN_API
 void gnMap_destroy(
     gnMap *map
 )

@@ -1,14 +1,14 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Explicit type definitions used across the public API.
 */
-#ifndef KRONKNET_MACROS_TYPES_H
-    #define KRONKNET_MACROS_TYPES_H
+#ifndef GNET_MACROS_TYPES_H
+    #define GNET_MACROS_TYPES_H
     #include <stdint.h>
 
-    #define KNBUFFSIZ 8192
+    #define GNBUFFSIZ 8192
 
     ///////////////////////////////////////////////////////////////////////////
     /**
@@ -76,4 +76,4 @@
     } gnFlags;
     ///////////////////////////////////////////////////////////////////////////
 
-#endif /* KRONKNET_MACROS_TYPES_H */
+#endif /* GNET_MACROS_TYPES_H */

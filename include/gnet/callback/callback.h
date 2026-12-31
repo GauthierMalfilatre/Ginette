@@ -1,11 +1,11 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Callback type definitions for the public API.
 */
-#ifndef KRONKNET_CALLBACK_H
-    #define KRONKNET_CALLBACK_H
+#ifndef GNET_CALLBACK_H
+    #define GNET_CALLBACK_H
     #include <stddef.h>
 
 typedef struct gnet_server_s     gnServer;
@@ -83,4 +83,4 @@ typedef int (*gnClient_OnRead_t)(gnClient *client, const void *data, size_t size
 typedef int (*gnClient_OnWrite_t)(gnClient *client);
 ///////////////////////////////////////////////////////////////////////////////
 
-#endif /* KRONKNET_CALLBACK_H */
+#endif /* GNET_CALLBACK_H */

@@ -1,11 +1,11 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
-** Header file for KRONKNET, a simple ring-buffer library in C.
+** Header file for GNET, a simple ring-buffer library in C.
 */
-#ifndef KRONKNET_HASHMAP_IMPL_H
-    #define KRONKNET_HASHMAP_IMPL_H
+#ifndef GNET_HASHMAP_IMPL_H
+    #define GNET_HASHMAP_IMPL_H
     #include "gnet/utils/hashmap/hashmap.h"
     #include <stddef.h>
     #include <stdint.h>
@@ -33,4 +33,4 @@ typedef struct gnet_hashmap_s {
 
 int gnMap_reHash(gnMap* map, size_t newSize);
 
-#endif /* KRONKNET_HASHMAP_IMPL_H */
+#endif /* GNET_HASHMAP_IMPL_H */

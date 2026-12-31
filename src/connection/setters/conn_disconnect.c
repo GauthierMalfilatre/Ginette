@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Disconnect a client
 */
@@ -10,7 +10,7 @@
 #include <stddef.h>
 #include "../connection.h"
 
-KN_API
+GN_API
 void gnConnection_disconnect(
     gnConnection *conn
 )

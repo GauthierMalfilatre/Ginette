@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Reveive data on client
 */
@@ -19,12 +19,12 @@ int gnClient_receiveData(
     gnClient *client
 )
 {
-    uint8_t kronkbuffer[KNBUFFSIZ] = {0};
+    uint8_t kronkbuffer[GNBUFFSIZ] = {0};
 
     if (!client) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
-    ssize_t reads = recv(client->fd, kronkbuffer, KNBUFFSIZ, 0);
+    ssize_t reads = recv(client->fd, kronkbuffer, GNBUFFSIZ, 0);
     if (reads > 0) {
         gnInfo(client->logger, "Received: %.*s", (int)reads, kronkbuffer);
         if (client->onRead) {
@@ -36,17 +36,17 @@ int gnClient_receiveData(
             if (client->onRead) {
                 client->onRead(client, kronkbuffer, 0);
             }
-            return KNEVTOK;
+            return GNEVTOK;
         }
         gnError(client->logger, "Connection lost (EOF)");
         client->running = false;
-        return KNEVTKICK;
+        return GNEVTKICK;
     } else {
         if (errno != EAGAIN && errno != EWOULDBLOCK) {
             gnError(client->logger, "Connection lost (Internal Error)");
             client->running = false;
-            return KNEVTKICK;
+            return GNEVTKICK;
         }
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }

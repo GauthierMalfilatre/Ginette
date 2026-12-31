@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Get time in ms from a monotonic clock.
 */
@@ -11,7 +11,7 @@
 
 typedef uint64_t timestamp;
 
-KN_HOT
+GN_HOT
 static inline timestamp monotonic(void)
 {
     struct timespec ts;

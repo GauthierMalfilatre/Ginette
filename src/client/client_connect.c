@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Run the client
 */
@@ -16,7 +16,7 @@
 #include <errno.h>
 #include <unistd.h>
 
-KN_API
+GN_API
 int gnClient_connect(
     gnClient *client,
     const char *ip,
@@ -27,7 +27,7 @@ int gnClient_connect(
     int flags;
 
     if (!client || !ip || port == 0) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
     gnInfo(client->logger, "Connecting on %s:%d", ip, port);
     if (client->flags & gnUDP) {
@@ -36,7 +36,7 @@ int gnClient_connect(
     client->fd = socket(AF_INET, type, 0);
     if (client->fd == -1) {
         gnError(client->logger, "Error while creating socket");
-        return KNEVTNET;
+        return GNEVTNET;
     }
     flags = fcntl(client->fd, F_GETFL, 0);
     if (flags != -1) {
@@ -47,17 +47,17 @@ int gnClient_connect(
     if (inet_pton(AF_INET, (!strcmp(ip, "localhost")) ? "127.0.0.1" : ip, &client->addr.sin_addr) != 1) {
         gnError(client->logger, "Error while processing ip");
         close(client->fd);
-        return KNEVTNET;
+        return GNEVTNET;
     }
     if (connect(client->fd, (struct sockaddr *)&client->addr, sizeof(client->addr)) == -1) {
         if (errno != EINPROGRESS) {
             gnError(client->logger, "Error while connecting");
             close(client->fd);
-            return KNEVTNET;
+            return GNEVTNET;
         }
     }
     if (client->onConnection) {
         client->onConnection(client);
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }

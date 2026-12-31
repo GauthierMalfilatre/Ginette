@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Destroy a connection
 */
@@ -8,7 +8,7 @@
 #include "gnet/connection/connection.h"
 #include <stdlib.h>
 
-KN_API
+GN_API
 void *gnConnection_getUserPtr(
     const gnConnection *conn
 )

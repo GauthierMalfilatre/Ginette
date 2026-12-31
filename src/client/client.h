@@ -1,11 +1,11 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Client struct private impl
 */
-#ifndef KRONKNET_CLIENT_IMPL_H
-    #define KRONKNET_CLIENT_IMPL_H
+#ifndef GNET_CLIENT_IMPL_H
+    #define GNET_CLIENT_IMPL_H
     #include "gnet/callback/callback.h"
     #include "gnet/macros/types.h"
     #include "gnet/utils/rbuff/rbuff.h"
@@ -66,4 +66,4 @@ int gnClient_init(gnClient *client, gnFlags flags);
 void gnClient_clear(gnClient *client);
 ///////////////////////////////////////////////////////////////////////////////
 
-#endif /* KRONKNET_CLIENT_IMPL_H */
+#endif /* GNET_CLIENT_IMPL_H */

@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Run the server. main loop.
 */
@@ -18,7 +18,7 @@
 #include <sys/types.h>
 #include "server.h"
 
-KN_HOT
+GN_HOT
 static int __gnServer_processEvents(
     gnServer *server,
     const struct epoll_event *events,
@@ -34,55 +34,55 @@ static int __gnServer_processEvents(
         if (events[i].events & (EPOLLIN | EPOLLHUP | EPOLLERR) &&
             server->onPollinHook) {
             status = server->onPollinHook(server, conn);
-            if (status == KNEVTKICK) {
+            if (status == GNEVTKICK) {
                 continue;
             }
-            if (status != KNEVTOK) {
-                return KNEVTERR;
+            if (status != GNEVTOK) {
+                return GNEVTERR;
             }
         }
         if (events[i].events & EPOLLOUT &&
             server->onPolloutHook &&
-            server->onPolloutHook(server, conn) != KNEVTOK) {
-            return KNEVTERR;
+            server->onPolloutHook(server, conn) != GNEVTOK) {
+            return GNEVTERR;
         }
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }
 
-KN_HOT
-KN_API
+GN_HOT
+GN_API
 int gnServer_runOnce(
     gnServer *server,
     ssize_t timeoutMs
 )
 {
-    struct epoll_event events[KN_MAX_EVENTS];
+    struct epoll_event events[GN_MAX_EVENTS];
     int nfds;
 
     if (!server) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
-    nfds = epoll_wait(server->pool.epollfd, events, KN_MAX_EVENTS, (int)timeoutMs);
+    nfds = epoll_wait(server->pool.epollfd, events, GN_MAX_EVENTS, (int)timeoutMs);
     if (nfds == -1) {
-        return KNEVTNET;
+        return GNEVTNET;
     }
-    if (__gnServer_processEvents(server, events, nfds) != KNEVTOK) {
-        return KNEVTERR;
+    if (__gnServer_processEvents(server, events, nfds) != GNEVTOK) {
+        return GNEVTERR;
     }
     if (server->onCleanupHook) {
         server->onCleanupHook(server);
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }
 
-KN_API
+GN_API
 int gnServer_run(
     gnServer *server
 )
 {
     if (!server) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
     gnInfo(server->logger, "Server (mode=%s) running on %s:%d",
         (server->flags & gnTCP) ? "TCP" : "UDP",
@@ -90,10 +90,10 @@ int gnServer_run(
         gnServer_getPort(server)
     );
     while (server->running) {
-        if (gnServer_runOnce(server, -1) != KNEVTOK) {
+        if (gnServer_runOnce(server, -1) != GNEVTOK) {
             gnFatal(server->logger, "Unexpected fatal error encountered, exiting...");
             break;
         }
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }

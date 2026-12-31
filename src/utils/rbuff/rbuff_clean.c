@@ -1,8 +1,8 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
-** Clean an KRONKNET buffer
+** Clean an GNET buffer
 */
 #include "rbuff.h"
 #include "gnet/utils/rbuff/rbuff.h"

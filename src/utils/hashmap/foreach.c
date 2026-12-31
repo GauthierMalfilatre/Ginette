@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Foreach map
 */
@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include "hashmap.h"
 
-KN_API
+GN_API
 void gnMap_foreach(
     const gnMap *map,
     gnMapFunction function,

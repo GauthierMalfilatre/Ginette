@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Search in gnMap
 */
@@ -12,7 +12,7 @@
 #include <stdnoreturn.h>
 #include "hashmap.h"
 
-KN_API
+GN_API
 void* gnMap_search(
     const gnMap* map,
     uint64_t key

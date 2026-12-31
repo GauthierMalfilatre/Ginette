@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Init the server
 */
@@ -31,13 +31,13 @@ static int __gnServer_nonBlocking(
 
     flags = fcntl(fd, F_GETFL, 0);
     if (flags == -1) {
-        return KNEVTNET;
+        return GNEVTNET;
     }
     flags = flags | O_NONBLOCK;
     if (fcntl(fd, F_SETFL, flags) == -1) {
-        return KNEVTNET;
+        return GNEVTNET;
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }
 
 static int __gnServer_bind(
@@ -54,20 +54,20 @@ static int __gnServer_bind(
     server->addr.sin_addr.s_addr = htonl(INADDR_ANY);
     if (setsockopt(server->fd, SOL_SOCKET, SO_REUSEADDR,
         &opt, sizeof(opt)) == -1) {
-        return KNEVTNET;
+        return GNEVTNET;
     }
     if (bind(server->fd, (const struct sockaddr *)&server->addr,
         sizeof(server->addr)) == -1) {
-        return KNEVTNET;
+        return GNEVTNET;
     }
     if (getsockname(server->fd, (struct sockaddr *)&addr, &len) == -1) {
-        return KNEVTNET;
+        return GNEVTNET;
     }
     if (inet_ntop(AF_INET, &addr.sin_addr, server->ip,
         INET_ADDRSTRLEN) == NULL) {
-        return KNEVTNET;
+        return GNEVTNET;
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }
 
 static void __gnServer_basics(
@@ -117,13 +117,13 @@ int gnServer_init(
     int type = SOCK_STREAM;
 
     if (!server)
-        return KNEVTERR;
+        return GNEVTERR;
 
     __gnServer_basics(server, flags);
     __gnServer_initHooks(server);
 
     if (flags & gnTCP && flags & gnUDP) {
-        return KNEVTARGS;
+        return GNEVTARGS;
     }
     if (flags & gnTCP) type = SOCK_STREAM;
     else if (flags & gnUDP) type = SOCK_DGRAM;
@@ -131,29 +131,29 @@ int gnServer_init(
     server->fd = socket(AF_INET, type, 0);
 
     if (server->fd == -1) {
-        return KNEVTNET;
+        return GNEVTNET;
     }
 
-    if (__gnServer_nonBlocking(server->fd) != KNEVTOK) {
+    if (__gnServer_nonBlocking(server->fd) != GNEVTOK) {
         close(server->fd);
-        return KNEVTNET;
+        return GNEVTNET;
     }
 
-    if (__gnServer_bind(server, port) != KNEVTOK) {
+    if (__gnServer_bind(server, port) != GNEVTOK) {
         close(server->fd);
-        return KNEVTNET;
+        return GNEVTNET;
     }
 
     if (type == SOCK_STREAM) {
         if (listen(server->fd, SOMAXCONN) == -1) {
             close(server->fd);
-            return KNEVTNET;
+            return GNEVTNET;
         }
     }
 
-    if (gnPool_init(&server->pool) != KNEVTOK) {
+    if (gnPool_init(&server->pool) != GNEVTOK) {
         close(server->fd);
-        return KNEVTERR;
+        return GNEVTERR;
     }
 
     if (server->flags & gnUDP) {
@@ -161,15 +161,15 @@ int gnServer_init(
         if (!server->on_udp.connections) {
             gnPool_clear(&server->pool);
             close(server->fd);
-            return KNEVTMEM;
+            return GNEVTMEM;
         }
     }
 
     // NOTE: The server is registered with a NULL connection (data.ptr)
-    if (gnPool_registerFd(&server->pool, server->fd, NULL, EPOLLIN) != KNEVTOK) {
+    if (gnPool_registerFd(&server->pool, server->fd, NULL, EPOLLIN) != GNEVTOK) {
         gnPool_clear(&server->pool);
         close(server->fd);
-        return KNEVTNET;
+        return GNEVTNET;
     }
-    return KNEVTOK;
+    return GNEVTOK;
 }

@@ -1,13 +1,13 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Thomas Wang hash algorithm: https://gist.github.com/badboy/6267743
 */
 #include "gnet/macros/optimization.h"
 #include <stdint.h>
 
-KN_API
+GN_API
 uint64_t gnMap_basicHash(
     uint64_t key
 )

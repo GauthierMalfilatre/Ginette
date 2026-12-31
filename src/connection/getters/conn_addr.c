@@ -1,6 +1,6 @@
 /*
 ** FREE PROJECT, 2026
-** KRONKNET
+** GNET
 ** File description:
 ** Get the addr (ip | port) of the connection
 */
@@ -9,7 +9,7 @@
 #include "gnet/macros/types.h"
 #include <stdint.h>
 
-KN_API
+GN_API
 const char *gnConnection_getIp(
     const gnConnection *conn
 )
@@ -20,7 +20,7 @@ const char *gnConnection_getIp(
     return conn->ip;
 }
 
-KN_API
+GN_API
 gnPort gnConnection_getPort(
     const gnConnection *conn
 )
