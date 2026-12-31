@@ -5,4 +5,4 @@
 - [ ] Update repo: CIs, names, links, license, readme...
 - [X] Remove doxygen doc
 - [ ] Update tests & examples (re switching to criterion for more suitability ??)
-- [ ] Change API (knXxx -> gnXxx)
+- [X] Change API (knXxx -> gnXxx)
