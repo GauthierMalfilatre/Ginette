@@ -13,11 +13,11 @@
 /**
  * @struct  KRONKNET ring buffer structure. Store informations.
  *
- * @note   Instead of doing '%' to know the position on the circular buffer,
+ * @note   Instead of doing '%' to gnow the position on the circular buffer,
  *         we can use '&' since the size will be a power of 2. 
 */
 ///////////////////////////////////////////////////////////////////////////////
-typedef struct kronknet_ring_buffer_s {
+typedef struct gnet_ring_buffer_s {
 
     uint8_t* raw_buffer;  //!< The raw buffer (generic)
     size_t   size;        //!< The size of the buffer
@@ -25,7 +25,7 @@ typedef struct kronknet_ring_buffer_s {
     size_t   reader;      //!< The index of the reader
     size_t   writer;      //!< The index of the writer
 
-} knRBuff;
+} gnRBuff;
 ///////////////////////////////////////////////////////////////////////////////
 
 #endif /* KRONKNET_RBUFF_IMPL_H */

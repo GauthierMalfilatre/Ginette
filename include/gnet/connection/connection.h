@@ -2,85 +2,98 @@
 ** FREE PROJECT, 2026
 ** KRONKNET
 ** File description:
-** Callback type definitions for the public API.
+** Connection public API.
 */
-#ifndef KRONKNET_CALLBACK_H
-    #define KRONKNET_CALLBACK_H
+#ifndef KRONKNET_CONNECTION_H
+    #define KRONKNET_CONNECTION_H
+    #include "gnet/macros/optimization.h"
+    #include "gnet/macros/types.h"
     #include <stddef.h>
 
-typedef struct kronknet_server_s     knServer;
-typedef struct kronknet_client_s     knClient;
-typedef struct kronknet_connection_s knConnection;
+typedef struct gnet_connection_s gnConnection;
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @brief Server callback invoked when a connection is accepted.
+ * @brief Send a block of data through a connection.
+ *
+ * @param conn The connection to write to.
+ * @param data The buffer to send.
+ * @param size The number of bytes to send.
+ * @return The number of bytes sent on success, -1 on failure.
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef int (*knServer_OnConnect_t)(knServer *server, knConnection *conn);
-///////////////////////////////////////////////////////////////////////////////
-
-
-///////////////////////////////////////////////////////////////////////////////
-/**
- * @brief Server callback invoked when a connection is disconnected.
- */
-///////////////////////////////////////////////////////////////////////////////
-typedef int (*knServer_OnDisconnect_t)(knServer *server, knConnection *conn);
+KN_API int gnConnection_send(gnConnection *conn, const void *data, size_t size);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @brief Server callback invoked when data is received from a connection.
+ * @brief Get the user pointer attached to a connection.
+ *
+ * @param conn The connection to inspect.
+ * @return The stored user pointer.
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef int (*knServer_OnRead_t)(knConnection *conn, const void *data, size_t size);
+KN_API void *gnConnection_getUserPtr(const gnConnection *conn);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @brief Server callback invoked when data has been written to a connection.
+ * @brief Set the user pointer attached to a connection.
+ *
+ * @param conn The connection to update.
+ * @param data The new user pointer.
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef int (*knServer_OnWrite_t)(knConnection *connection);
+KN_API void gnConnection_setUserPtr(gnConnection *conn, void *data);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @brief Client callback invoked when the connection to the server succeeds.
+ * @brief Get the connection identifier.
+ *
+ * @param conn The connection to inspect.
+ * @return The connection identifier.
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef int (*knClient_OnConnect_t)(knClient *client);
+KN_API size_t gnConnection_getId(const gnConnection *conn);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @brief Client callback invoked when the client disconnects.
+ * @brief Get the remote IP address for a connection.
+ *
+ * @param conn The connection to inspect.
+ * @return The remote IP address string.
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef int (*knClient_OnDisconnect_t)(knClient *client);
+KN_API const char *gnConnection_getIp(const gnConnection *conn);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @brief Client callback invoked when data is received from the server.
+ * @brief Get the remote port for a connection.
+ *
+ * @param conn The connection to inspect.
+ * @return The remote port.
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef int (*knClient_OnRead_t)(knClient *client, const void *data, size_t size);
+KN_API gnPort gnConnection_getPort(const gnConnection *conn);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @brief Client callback invoked when the client finishes a write operation.
+ * @brief Disconnect a connection.
+ *
+ * @param conn The connection to disconnect.
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef int (*knClient_OnWrite_t)(knClient *client);
+KN_API void gnConnection_disconnect(gnConnection *conn);
 ///////////////////////////////////////////////////////////////////////////////
 
-#endif /* KRONKNET_CALLBACK_H */
+#endif /* KRONKNET_CONNECTION_H */

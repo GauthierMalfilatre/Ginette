@@ -5,11 +5,11 @@
 ** Set a connection data
 */
 #include "../connection.h"
-#include "kronknet/connection/connection.h"
+#include "gnet/connection/connection.h"
 
 KN_API
-void knConnection_setUserPtr(
-    knConnection *conn,
+void gnConnection_setUserPtr(
+    gnConnection *conn,
     void *user_ptr
 )
 {

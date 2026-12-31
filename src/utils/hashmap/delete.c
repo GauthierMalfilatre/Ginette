@@ -2,19 +2,19 @@
 ** FREE PROJECT, 2026
 ** KRONKNET
 ** File description:
-** Delete data into knMap
+** Delete data into gnMap
 */
-#include "kronknet/macros/optimization.h"
-#include "kronknet/utils/hashmap/hashmap.h"
+#include "gnet/macros/optimization.h"
+#include "gnet/utils/hashmap/hashmap.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <sys/types.h>
 #include "hashmap.h"
 
-static void __knMapNode_delete(
-    knMapNode** bucket,
-    knMapNode* node
+static void __gnMapNode_delete(
+    gnMapNode** bucket,
+    gnMapNode* node
 )
 {
     if (!node->prev) {
@@ -29,8 +29,8 @@ static void __knMapNode_delete(
 }
 
 KN_API
-int knMap_delete(
-    knMap *map,
+int gnMap_delete(
+    gnMap *map,
     uint64_t key
 )
 {
@@ -42,9 +42,9 @@ int knMap_delete(
     }
     hashed = map->hash(key);
     idx = hashed % map->size;
-    for (knMapNode* tmp = map->raw[idx]; tmp; tmp = tmp->next) {
+    for (gnMapNode* tmp = map->raw[idx]; tmp; tmp = tmp->next) {
         if (tmp->key == key) {
-            __knMapNode_delete(&map->raw[idx], tmp);
+            __gnMapNode_delete(&map->raw[idx], tmp);
             return 0;
         }
     }

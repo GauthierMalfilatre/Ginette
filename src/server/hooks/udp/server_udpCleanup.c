@@ -5,12 +5,12 @@
 ** Server udp cleanup hook
 */
 #include "../../server.h"
-#include "kronknet/callback/callback.h"
-#include "kronknet/utils/hashmap/hashmap.h"
+#include "gnet/callback/callback.h"
+#include "gnet/utils/hashmap/hashmap.h"
 #include <stdint.h>
 #include <sys/types.h>
 #include "../../../connection/connection.h"
-#include "kronknet/utils/monotonic.h"
+#include "gnet/utils/monotonic.h"
 
 static void __check_timestamp(
     uint64_t key,
@@ -18,21 +18,21 @@ static void __check_timestamp(
     void* arg
 )
 {
-    knServer *s = (knServer*)arg;
-    knConnection *conn = (knConnection *)value;
+    gnServer *s = (gnServer*)arg;
+    gnConnection *conn = (gnConnection *)value;
 
     if (monotonic() - conn->last_data > (timestamp)s->connection_timeout) {
         if (s->onDisconnect) {
             s->onDisconnect(s, conn);
         }
-        knMap_delete(s->on_udp.connections, key);
-        knConnection_destroy(conn);
+        gnMap_delete(s->on_udp.connections, key);
+        gnConnection_destroy(conn);
     }
 }
 
-void knServer_udpCleanupHook(
-    knServer* server
+void gnServer_udpCleanupHook(
+    gnServer* server
 )
 {
-    knMap_foreach(server->on_udp.connections, &__check_timestamp, (void *)server);
+    gnMap_foreach(server->on_udp.connections, &__check_timestamp, (void *)server);
 }

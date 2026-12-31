@@ -4,15 +4,15 @@
 ** File description:
 ** Set onRead callback
 */
-#include "kronknet/macros/errdef.h"
-#include "kronknet/callback/callback.h"
-#include "kronknet/server/server.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/callback/callback.h"
+#include "gnet/server/server.h"
 #include "../server.h"
 
 KN_API
-int knServer_setOnRead(
-    knServer *server,
-    knServer_OnRead_t callback)
+int gnServer_setOnRead(
+    gnServer *server,
+    gnServer_OnRead_t callback)
 {
     if (!server) {
         return KNEVTARGS;

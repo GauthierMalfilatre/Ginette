@@ -4,13 +4,13 @@
 ** File description:
 ** Get id of a connection
 */
-#include "kronknet/connection/connection.h"
+#include "gnet/connection/connection.h"
 #include <stddef.h>
 #include "../connection.h"
 
 KN_API
-size_t knConnection_getId(
-    const knConnection *conn
+size_t gnConnection_getId(
+    const gnConnection *conn
 )
 {
     if (!conn) {

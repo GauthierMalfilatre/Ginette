@@ -4,13 +4,13 @@
 ** File description:
 ** Init the server
 */
-#include "kronknet/callback/callback.h"
+#include "gnet/callback/callback.h"
 #include "../server.h"
-#include "kronknet/macros/optimization.h"
+#include "gnet/macros/optimization.h"
 
 KN_API
-void knServer_setUserPtr(
-    knServer *server,
+void gnServer_setUserPtr(
+    gnServer *server,
     void *user_ptr
 )
 {

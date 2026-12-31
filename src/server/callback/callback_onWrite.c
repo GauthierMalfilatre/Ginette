@@ -4,15 +4,15 @@
 ** File description:
 ** Set onWrite callback
 */
-#include "kronknet/macros/errdef.h"
-#include "kronknet/callback/callback.h"
-#include "kronknet/server/server.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/callback/callback.h"
+#include "gnet/server/server.h"
 #include "../server.h"
 
 KN_API
-int knServer_setOnWrite(
-    knServer *server,
-    knServer_OnWrite_t callback
+int gnServer_setOnWrite(
+    gnServer *server,
+    gnServer_OnWrite_t callback
 )
 {
     if (!server) {

@@ -16,18 +16,14 @@ libs/
 *.o
 
 # Target
-libkronknet.a
+libgnet.a
+libgnet.so
 
 # Test
 *.out
 test/server/server
 test/client/client
 ex_*
-
-# Doxygen
-html/
-latex/
-Doxyfile.bak
 
 # Criterion & coverage
 *.gcno

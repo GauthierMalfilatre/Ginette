@@ -4,15 +4,15 @@
 ** File description:
 ** Set onConnect callback (for client)
 */
-#include "kronknet/client/client.h"
-#include "kronknet/macros/errdef.h"
-#include "kronknet/callback/callback.h"
+#include "gnet/client/client.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/callback/callback.h"
 #include "../client.h"
 
 KN_API
-int knClient_setOnConnect(
-    knClient *client,
-    knClient_OnConnect_t callback
+int gnClient_setOnConnect(
+    gnClient *client,
+    gnClient_OnConnect_t callback
 )
 {
     if (!client) {

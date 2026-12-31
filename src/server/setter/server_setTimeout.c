@@ -4,13 +4,13 @@
 ** File description:
 ** Init the server
 */
-#include "kronknet/callback/callback.h"
+#include "gnet/callback/callback.h"
 #include "../server.h"
-#include "kronknet/macros/optimization.h"
-#include "kronknet/utils/monotonic.h"
+#include "gnet/macros/optimization.h"
+#include "gnet/utils/monotonic.h"
 
 KN_API
-void knServer_setConnectionTimeout(knServer *server, timestamp time)
+void gnServer_setConnectionTimeout(gnServer *server, timestamp time)
 {
     if (!server) {
         return;

@@ -4,15 +4,15 @@
 ** File description:
 ** Clear the server
 */
-#include "kronknet/macros/types.h"
-#include "kronknet/server/server.h"
+#include "gnet/macros/types.h"
+#include "gnet/server/server.h"
 #include <unistd.h>
 #include "../pool/pool.h"
 #include "../server.h"
-#include "kronknet/utils/hashmap/hashmap.h"
+#include "gnet/utils/hashmap/hashmap.h"
 
-void knServer_clear(
-    knServer *server
+void gnServer_clear(
+    gnServer *server
 )
 {
     if (!server) {
@@ -24,5 +24,5 @@ void knServer_clear(
     if (server->onDestroyHook) {
         server->onDestroyHook(server);
     }
-    knPool_clear(&server->pool);
+    gnPool_clear(&server->pool);
 }

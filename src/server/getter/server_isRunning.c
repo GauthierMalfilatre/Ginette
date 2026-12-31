@@ -4,14 +4,14 @@
 ** File description:
 ** Is the server running ??
 */
-#include "kronknet/macros/types.h"
-#include "kronknet/server/server.h"
+#include "gnet/macros/types.h"
+#include "gnet/server/server.h"
 #include <stdbool.h>
 #include "../server.h"
 
 KN_API
-knBool knServer_isRunning(
-    const knServer *server
+gnBool gnServer_isRunning(
+    const gnServer *server
 )
 {
     if (!server)

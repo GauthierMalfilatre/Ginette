@@ -6,16 +6,16 @@
 */
 #ifndef KRONKNET_HASHMAP_H
     #define KRONKNET_HASHMAP_H
-    #include "kronknet/macros/optimization.h"
+    #include "gnet/macros/optimization.h"
     #include <stddef.h>
     #include <stdint.h>
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @brief  Forward declaration of knMap type
+ * @brief  Forward declaration of gnMap type
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef struct kronknet_hashmap_s knMap;
+typedef struct gnet_hashmap_s gnMap;
 ///////////////////////////////////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -23,7 +23,7 @@ typedef struct kronknet_hashmap_s knMap;
  * @brief  Define function ptr type to hash
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef uint64_t (*knMapHash)(uint64_t);
+typedef uint64_t (*gnMapHash)(uint64_t);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -32,7 +32,7 @@ typedef uint64_t (*knMapHash)(uint64_t);
  * @brief  Define function ptr to delete a data (on overwrite / destroy)
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef void (*knMapDeleter)(void *);
+typedef void (*gnMapDeleter)(void *);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -41,7 +41,7 @@ typedef void (*knMapDeleter)(void *);
  * @brief  Define function to apply in foreach
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef void (*knMapFunction)(uint64_t key, void* value, void* param);
+typedef void (*gnMapFunction)(uint64_t key, void* value, void* param);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -53,37 +53,37 @@ typedef void (*knMapFunction)(uint64_t key, void* value, void* param);
  * @return     Returns the hashed key
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API uint64_t knMap_basicHash(uint64_t key);
+KN_API uint64_t gnMap_basicHash(uint64_t key);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @brief  Create a new knMap*
+ * @brief  Create a new gnMap*
  *
  * @param hashFunc  the function ptr to hash keys with
  * @param length    the length of the hashtable
- * @return          the newly created knMap*, or NULL if error occurs
+ * @return          the newly created gnMap*, or NULL if error occurs
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API knMap* knMap_create(knMapHash hashFunc, size_t length);
+KN_API gnMap* gnMap_create(gnMapHash hashFunc, size_t length);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @brief  Destroy a knMap
+ * @brief  Destroy a gnMap
  *
  * @param map  The map to destroy
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void knMap_destroy(knMap* map);
+KN_API void gnMap_destroy(gnMap* map);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @brief  Insert data into the knMap*
+ * @brief  Insert data into the gnMap*
  *
  * @param map     The map to insert value
  * @param key     The key to hash
@@ -92,13 +92,13 @@ KN_API void knMap_destroy(knMap* map);
  * @return        -1 on error, 0 otherwise
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int knMap_insert(knMap* map, uint64_t key, void *value, knMapDeleter deleter);
+KN_API int gnMap_insert(gnMap* map, uint64_t key, void *value, gnMapDeleter deleter);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @brief Delete data from the knMap
+ * @brief Delete data from the gnMap
  *
  * @note This function does not call deleter at all ! its up to you
  *
@@ -107,20 +107,20 @@ KN_API int knMap_insert(knMap* map, uint64_t key, void *value, knMapDeleter dele
  * @return     -1 on error, 0 otherwise
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int knMap_delete(knMap* map, uint64_t key);
+KN_API int gnMap_delete(gnMap* map, uint64_t key);
 ///////////////////////////////////////////////////////////////////////////////
 
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @brief  Search data into the knMap
+ * @brief  Search data into the gnMap
  *
  * @param map  The map to inspect
  * @param key  The key of the data to search
  * @return     the void* value if found, NULL otherwise
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void* knMap_search(const knMap* map, uint64_t key);
+KN_API void* gnMap_search(const gnMap* map, uint64_t key);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -133,7 +133,7 @@ KN_API void* knMap_search(const knMap* map, uint64_t key);
  * @param args      The arg to give at each value
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void knMap_foreach(const knMap* map, knMapFunction function, void* arg);
+KN_API void gnMap_foreach(const gnMap* map, gnMapFunction function, void* arg);
 ///////////////////////////////////////////////////////////////////////////////
 
 #endif /* KRONKNET_HASHMAP_H */

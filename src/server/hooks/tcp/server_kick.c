@@ -4,34 +4,34 @@
 ** File description:
 ** Receive data
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/connection/connection.h"
+#include "gnet/callback/callback.h"
+#include "gnet/connection/connection.h"
 #include "../../pool/pool.h"
 #include "../../server.h"
 #include <stddef.h>
 #include "../../../connection/connection.h"
 
-void knServer_kick(
-    knServer *server,
-    knConnection *conn
+void gnServer_kick(
+    gnServer *server,
+    gnConnection *conn
 )
 {
     if (!server || !conn)
         return;
     for (size_t i = 0; i < server->pool.count; i++) {
         if (server->pool.conns[i] == conn) {
-            knServer_kickAtIndex(server, i);
+            gnServer_kickAtIndex(server, i);
             return;
         }
     }
 }
 
-void knServer_kickAtIndex(
-    knServer *server,
+void gnServer_kickAtIndex(
+    gnServer *server,
     size_t idx
 )
 {
-    knConnection *conn;
+    gnConnection *conn;
 
     if (!server || idx == 0 || idx >= server->pool.count)
         return;
@@ -39,8 +39,8 @@ void knServer_kickAtIndex(
     if (server->onDisconnect) {
         server->onDisconnect(server, conn);
     }
-    knInfo(server->logger, "Connection [%d]: Kicking...", conn->fd);
+    gnInfo(server->logger, "Connection [%d]: Kicking...", conn->fd);
     // NOTE: Unregister before destroy, epoll needs the fd to be still open
-    knPool_unregisterAtIndex(&server->pool, idx);
-    knConnection_destroy(conn);
+    gnPool_unregisterAtIndex(&server->pool, idx);
+    gnConnection_destroy(conn);
 }

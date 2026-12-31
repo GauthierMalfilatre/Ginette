@@ -4,12 +4,12 @@
 ** File description:
 ** Get remaining space from the KRONKNET ring buffer
 */
-#include "kronknet/utils/rbuff/rbuff.h"
+#include "gnet/utils/rbuff/rbuff.h"
 #include <stddef.h>
 #include "rbuff.h"
 
-size_t knRBuff_remaining(
-    const knRBuff *buff
+size_t gnRBuff_remaining(
+    const gnRBuff *buff
 )
 {
     if (!buff) {

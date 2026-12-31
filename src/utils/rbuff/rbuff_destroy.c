@@ -4,15 +4,15 @@
 ** File description:
 ** Destroy an KRONKNET buffer
 */
-#include "kronknet/utils/rbuff/rbuff.h"
+#include "gnet/utils/rbuff/rbuff.h"
 #include "stdlib.h"
 #include "rbuff.h"
 
-void knRBuff_destroy(knRBuff *buff)
+void gnRBuff_destroy(gnRBuff *buff)
 {
     if (!buff) {
         return;
     }
-    knRBuff_clean(buff);
+    gnRBuff_clean(buff);
     free(buff);
 }

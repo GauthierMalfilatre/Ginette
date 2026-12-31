@@ -8,31 +8,31 @@
     #define KRONKNET_LOGGER_H
     #include <stdbool.h>
     #include <stdio.h>
-    #include "kronknet/macros/types.h"
+    #include "gnet/macros/types.h"
 
-typedef struct kronknet_logger_data_s {
+typedef struct gnet_logger_data_s {
 
     FILE *out;
     bool log_level;
 
-} knLoggerData;
+} gnLoggerData;
 
-void knLogger_log(knLoggerData *data, knLogLevel _type, const char *_file, int _line, const char * restrict _fmt, ...);
+void gnLogger_log(gnLoggerData *data, gnLogLevel _type, const char *_file, int _line, const char * restrict _fmt, ...);
 
 #ifndef KNDEBUG
-    #define knTrace(data, fmt, ...) knLogger_log(&data, knLogTrace, NULL, 0, fmt, ##__VA_ARGS__)
-    #define knDebug(data, fmt, ...) knLogger_log(&data, knLogDebug, NULL, 0, fmt, ##__VA_ARGS__)
-    #define knInfo(data, fmt, ...) knLogger_log(&data, knLogInfo,  NULL, 0, fmt, ##__VA_ARGS__)
-    #define knWarn(data, fmt, ...) knLogger_log(&data, knLogWarn,  NULL, 0, fmt, ##__VA_ARGS__)
-    #define knError(data, fmt, ...) knLogger_log(&data, knLogError, NULL, 0, fmt, ##__VA_ARGS__)
-    #define knFatal(data, fmt, ...) knLogger_log(&data, knLogFatal, NULL, 0, fmt, ##__VA_ARGS__)
+    #define gnTrace(data, fmt, ...) gnLogger_log(&data, gnLogTrace, NULL, 0, fmt, ##__VA_ARGS__)
+    #define gnDebug(data, fmt, ...) gnLogger_log(&data, gnLogDebug, NULL, 0, fmt, ##__VA_ARGS__)
+    #define gnInfo(data, fmt, ...) gnLogger_log(&data, gnLogInfo,  NULL, 0, fmt, ##__VA_ARGS__)
+    #define gnWarn(data, fmt, ...) gnLogger_log(&data, gnLogWarn,  NULL, 0, fmt, ##__VA_ARGS__)
+    #define gnError(data, fmt, ...) gnLogger_log(&data, gnLogError, NULL, 0, fmt, ##__VA_ARGS__)
+    #define gnFatal(data, fmt, ...) gnLogger_log(&data, gnLogFatal, NULL, 0, fmt, ##__VA_ARGS__)
 #else
-    #define knTrace(data, fmt, ...) knLogger_log(&data, knLogTrace, __FILE__, __LINE__, fmt, ##__VA_ARGS__)
-    #define knDebug(data, fmt, ...) knLogger_log(&data, knLogDebug, __FILE__, __LINE__, fmt, ##__VA_ARGS__)
-    #define knInfo(data, fmt, ...) knLogger_log(&data, knLogInfo,  __FILE__, __LINE__, fmt, ##__VA_ARGS__)
-    #define knWarn(data, fmt, ...) knLogger_log(&data, knLogWarn,  __FILE__, __LINE__, fmt, ##__VA_ARGS__)
-    #define knError(data, fmt, ...) knLogger_log(&data, knLogError, __FILE__, __LINE__, fmt, ##__VA_ARGS__)
-    #define knFatal(data, fmt, ...) knLogger_log(&data, knLogFatal, __FILE__, __LINE__, fmt, ##__VA_ARGS__)
+    #define gnTrace(data, fmt, ...) gnLogger_log(&data, gnLogTrace, __FILE__, __LINE__, fmt, ##__VA_ARGS__)
+    #define gnDebug(data, fmt, ...) gnLogger_log(&data, gnLogDebug, __FILE__, __LINE__, fmt, ##__VA_ARGS__)
+    #define gnInfo(data, fmt, ...) gnLogger_log(&data, gnLogInfo,  __FILE__, __LINE__, fmt, ##__VA_ARGS__)
+    #define gnWarn(data, fmt, ...) gnLogger_log(&data, gnLogWarn,  __FILE__, __LINE__, fmt, ##__VA_ARGS__)
+    #define gnError(data, fmt, ...) gnLogger_log(&data, gnLogError, __FILE__, __LINE__, fmt, ##__VA_ARGS__)
+    #define gnFatal(data, fmt, ...) gnLogger_log(&data, gnLogFatal, __FILE__, __LINE__, fmt, ##__VA_ARGS__)
 #endif /* KNDEBUG */
 
 #endif /* KRONKNET_LOGGER_H */

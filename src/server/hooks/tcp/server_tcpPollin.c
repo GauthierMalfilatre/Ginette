@@ -8,46 +8,46 @@
 #include <errno.h>
 #include <stddef.h>
 #include <sys/epoll.h>
-#include "kronknet/macros/errdef.h"
+#include "gnet/macros/errdef.h"
 #include "../../server.h"
 #include "../../../connection/connection.h"
 #include "../../pool/pool.h"
-#include "kronknet/utils/monotonic.h"
+#include "gnet/utils/monotonic.h"
 
-static int __knServer_accept(
-    knServer *server
+static int __gnServer_accept(
+    gnServer *server
 )
 {
-    knConnection *newConn = NULL;
+    gnConnection *newConn = NULL;
 
     if (!server)
         return KNEVTARGS;
-    newConn = knConnection_accept(server);
+    newConn = gnConnection_accept(server);
     if (!newConn)
         return KNEVTERR;
-    knInfo(server->logger, "Connection [%d] from %s:%d", newConn->fd, newConn->ip, newConn->port);
-    if (knPool_registerFd(&server->pool, newConn->fd, newConn, EPOLLIN) != KNEVTOK) {
-            knError(server->logger, "Connection [%d]: failed to add to pool", newConn->fd);
-            knConnection_destroy(newConn);
+    gnInfo(server->logger, "Connection [%d] from %s:%d", newConn->fd, newConn->ip, newConn->port);
+    if (gnPool_registerFd(&server->pool, newConn->fd, newConn, EPOLLIN) != KNEVTOK) {
+            gnError(server->logger, "Connection [%d]: failed to add to pool", newConn->fd);
+            gnConnection_destroy(newConn);
             return KNEVTERR;
     }
-    knInfo(server->logger, "Connection [%d]: added to pool", newConn->fd);
+    gnInfo(server->logger, "Connection [%d]: added to pool", newConn->fd);
     if (server->onConnection) {
         switch (server->onConnection(server, newConn)) {
             case KNEVTOK:
                 break;
             default:
-                knError(server->logger, "Connection [%d]: Error on \"onConnection\" callback", newConn->fd);
-                knServer_kick(server, newConn);
+                gnError(server->logger, "Connection [%d]: Error on \"onConnection\" callback", newConn->fd);
+                gnServer_kick(server, newConn);
                 return KNEVTKICK;
         }
     }
     return KNEVTOK;
 }
 
-static int __knServer_receiveData(
-    knServer *server,
-    knConnection *conn
+static int __gnServer_receiveData(
+    gnServer *server,
+    gnConnection *conn
 )
 {
     uint8_t kronkbuffer[KNBUFFSIZ] = {0};
@@ -57,17 +57,17 @@ static int __knServer_receiveData(
     }
     ssize_t reads = recv(conn->fd, kronkbuffer, sizeof(kronkbuffer), 0);
     if (reads > 0) {
-        knInfo(server->logger, "Connection [%d] sends %zd bytes", conn->id, reads);
+        gnInfo(server->logger, "Connection [%d] sends %zd bytes", conn->id, reads);
         conn->last_data = monotonic();
         if (server->onRead) {
             server->onRead(conn, kronkbuffer, reads);
         }
     } else if (reads == 0) {
-        knError(server->logger, "Connection [%d]: connection lost", conn->id);
+        gnError(server->logger, "Connection [%d]: connection lost", conn->id);
         return KNEVTKICK;
     } else {
         if (errno != EAGAIN && errno != EWOULDBLOCK) {
-            knError(server->logger, "Connection [%d]: connection lost", conn->id);
+            gnError(server->logger, "Connection [%d]: connection lost", conn->id);
             return KNEVTKICK;
         }
     }
@@ -75,24 +75,24 @@ static int __knServer_receiveData(
 }
 
 
-int knServer_tcpPollinHook(
-    knServer* server,
-    knConnection *conn
+int gnServer_tcpPollinHook(
+    gnServer* server,
+    gnConnection *conn
 )
 {
     if (!conn) {
-        knInfo(server->logger, "New connection request received");
-        if (__knServer_accept(server) != KNEVTOK) {
-            knError(server->logger, "Connection request declined");
+        gnInfo(server->logger, "New connection request received");
+        if (__gnServer_accept(server) != KNEVTOK) {
+            gnError(server->logger, "Connection request declined");
         }
     } else {
-        knInfo(server->logger, "Data received");
-        switch (__knServer_receiveData(server, conn)) {
+        gnInfo(server->logger, "Data received");
+        switch (__gnServer_receiveData(server, conn)) {
             case KNEVTERR:
-                knError(server->logger, "Connection [%d]: Error while receiving data", conn->id);
+                gnError(server->logger, "Connection [%d]: Error while receiving data", conn->id);
                 break;
             case KNEVTKICK:
-                knServer_kick(server, conn);
+                gnServer_kick(server, conn);
                 return KNEVTKICK;
             default:
                 break;

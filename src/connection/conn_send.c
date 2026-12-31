@@ -5,8 +5,8 @@
 ** Send message to a connection
 */
 #include "connection.h"
-#include "kronknet/macros/errdef.h"
-#include "kronknet/utils/rbuff/rbuff.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/utils/rbuff/rbuff.h"
 #include <asm-generic/errno-base.h>
 #include <asm-generic/errno.h>
 #include <errno.h>
@@ -17,8 +17,8 @@
 #include <sys/types.h>
 
 KN_API
-int knConnection_send(
-    knConnection *conn,
+int gnConnection_send(
+    gnConnection *conn,
     const void *data,
     size_t size
 )

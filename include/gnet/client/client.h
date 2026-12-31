@@ -6,30 +6,30 @@
 */
 #ifndef KRONKNET_CLIENT_H
     #define KRONKNET_CLIENT_H
-    #include "kronknet/callback/callback.h"
-    #include "kronknet/macros/optimization.h"
-    #include "kronknet/macros/types.h"
+    #include "gnet/callback/callback.h"
+    #include "gnet/macros/optimization.h"
+    #include "gnet/macros/types.h"
     #include <netinet/in.h>
     #include <stdbool.h>
 #include <stdio.h>
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @brief Forward declaration of knClient
+ * @brief Forward declaration of gnClient
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef struct kronknet_client_s knClient;
+typedef struct gnet_client_s gnClient;
 ///////////////////////////////////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
  * @brief Create a new client instance.
  *
- * @param flags  The flags (knTCP / knUDP)
+ * @param flags  The flags (gnTCP / gnUDP)
  * @return The allocated client, or NULL on failure.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API knClient *knClient_create(knFlags flags);
+KN_API gnClient *gnClient_create(gnFlags flags);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -40,7 +40,7 @@ KN_API knClient *knClient_create(knFlags flags);
  * @param client The client to destroy.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void knClient_destroy(knClient *client);
+KN_API void gnClient_destroy(gnClient *client);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -54,7 +54,7 @@ KN_API void knClient_destroy(knClient *client);
  * @return 0 on success, -1 on failure.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int knClient_connect(knClient *client, const char *ip, uint16_t port);
+KN_API int gnClient_connect(gnClient *client, const char *ip, uint16_t port);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -67,7 +67,7 @@ KN_API int knClient_connect(knClient *client, const char *ip, uint16_t port);
  * @return 0 on success, -1 on failure.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int knClient_runOnce(knClient *client, ssize_t timeout);
+KN_API int gnClient_runOnce(gnClient *client, ssize_t timeout);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -79,7 +79,7 @@ KN_API int knClient_runOnce(knClient *client, ssize_t timeout);
  * @return 0 on success, -1 on failure.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int knClient_run(knClient *client);
+KN_API int gnClient_run(gnClient *client);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -88,10 +88,10 @@ KN_API int knClient_run(knClient *client);
  * @brief Check whether the client is currently running.
  *
  * @param client The client to inspect.
- * @return knTrue if the client is running, knFalse otherwise.
+ * @return gnTrue if the client is running, gnFalse otherwise.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API knBool knClient_isRunning(knClient *client);
+KN_API gnBool gnClient_isRunning(gnClient *client);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -102,7 +102,7 @@ KN_API knBool knClient_isRunning(knClient *client);
  * @param client The client to close.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void knClient_close(knClient *client);
+KN_API void gnClient_close(gnClient *client);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -116,7 +116,7 @@ KN_API void knClient_close(knClient *client);
  * @return The number of bytes sent on success, -1 on failure.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int knClient_sendServer(knClient *client, const void *data, size_t size);
+KN_API int gnClient_sendServer(gnClient *client, const void *data, size_t size);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -128,7 +128,7 @@ KN_API int knClient_sendServer(knClient *client, const void *data, size_t size);
  * @param data The user pointer to store.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void knClient_setUserPtr(knClient *client, void *data);
+KN_API void gnClient_setUserPtr(gnClient *client, void *data);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -140,7 +140,7 @@ KN_API void knClient_setUserPtr(knClient *client, void *data);
  * @return The stored user pointer.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void *knClient_getUserPtr(const knClient *client);
+KN_API void *gnClient_getUserPtr(const gnClient *client);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -149,7 +149,7 @@ KN_API void *knClient_getUserPtr(const knClient *client);
  * @brief Set the callback used when the client connects.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int knClient_setOnConnect(knClient *client, knClient_OnConnect_t callback);
+KN_API int gnClient_setOnConnect(gnClient *client, gnClient_OnConnect_t callback);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -158,7 +158,7 @@ KN_API int knClient_setOnConnect(knClient *client, knClient_OnConnect_t callback
  * @brief Set the callback used when the client receives data.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int knClient_setOnRead(knClient *client, knClient_OnRead_t callback);
+KN_API int gnClient_setOnRead(gnClient *client, gnClient_OnRead_t callback);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -167,7 +167,7 @@ KN_API int knClient_setOnRead(knClient *client, knClient_OnRead_t callback);
  * @brief Set the callback used when the client finishes writing.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int knClient_setOnWrite(knClient *client, knClient_OnWrite_t callback);
+KN_API int gnClient_setOnWrite(gnClient *client, gnClient_OnWrite_t callback);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -176,7 +176,7 @@ KN_API int knClient_setOnWrite(knClient *client, knClient_OnWrite_t callback);
  * @brief Set the callback used when the client disconnects.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API int knClient_setOnDisconnect(knClient *client, knClient_OnDisconnect_t callback);
+KN_API int gnClient_setOnDisconnect(gnClient *client, gnClient_OnDisconnect_t callback);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -188,7 +188,7 @@ KN_API int knClient_setOnDisconnect(knClient *client, knClient_OnDisconnect_t ca
  * @return The current logging level.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API knLogLevel knClient_getLogLevel(const knClient *client);
+KN_API gnLogLevel gnClient_getLogLevel(const gnClient *client);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -200,7 +200,7 @@ KN_API knLogLevel knClient_getLogLevel(const knClient *client);
  * @return The current logging output stream.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API FILE* knClient_getLogOutput(const knClient *client);
+KN_API FILE* gnClient_getLogOutput(const gnClient *client);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -212,7 +212,7 @@ KN_API FILE* knClient_getLogOutput(const knClient *client);
  * @param level The new logging level.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void knClient_setLogLevel(knClient *client, knLogLevel level);
+KN_API void gnClient_setLogLevel(gnClient *client, gnLogLevel level);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -224,7 +224,7 @@ KN_API void knClient_setLogLevel(knClient *client, knLogLevel level);
  * @param output The output stream to use.
  */
 ///////////////////////////////////////////////////////////////////////////////
-KN_API void knClient_setLogOutput(knClient *client, FILE *output);
+KN_API void gnClient_setLogOutput(gnClient *client, FILE *output);
 ///////////////////////////////////////////////////////////////////////////////
 
 #endif /* KRONKNET_CLIENT_H */

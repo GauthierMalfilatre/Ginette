@@ -4,15 +4,15 @@
 ** File description:
 ** Set onWrite callback
 */
-#include "kronknet/macros/errdef.h"
-#include "kronknet/callback/callback.h"
-#include "kronknet/client/client.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/callback/callback.h"
+#include "gnet/client/client.h"
 #include "../client.h"
 
 KN_API
-int knClient_setOnWrite(
-    knClient *client,
-    knClient_OnWrite_t callback
+int gnClient_setOnWrite(
+    gnClient *client,
+    gnClient_OnWrite_t callback
 )
 {
     if (!client) {

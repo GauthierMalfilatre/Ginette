@@ -5,11 +5,11 @@
 ** Server udp destroy hook
 */
 #include "../../server.h"
-#include "kronknet/utils/hashmap/hashmap.h"
+#include "gnet/utils/hashmap/hashmap.h"
 
-void knServer_udpDestroyHook(
-    knServer* server
+void gnServer_udpDestroyHook(
+    gnServer* server
 )
 {
-    knMap_destroy(server->on_udp.connections);
+    gnMap_destroy(server->on_udp.connections);
 }

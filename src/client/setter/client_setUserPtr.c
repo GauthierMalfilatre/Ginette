@@ -4,13 +4,13 @@
 ** File description:
 ** et client data
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/client/client.h"
+#include "gnet/callback/callback.h"
+#include "gnet/client/client.h"
 #include "../client.h"
 
 KN_API
-void knClient_setUserPtr(
-    knClient *client,
+void gnClient_setUserPtr(
+    gnClient *client,
     void *user_ptr
 )
 {

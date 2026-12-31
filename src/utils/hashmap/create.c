@@ -2,32 +2,32 @@
 ** FREE PROJECT, 2026
 ** KRONKNET
 ** File description:
-** Create knMap
+** Create gnMap
 */
-#include "kronknet/macros/optimization.h"
-#include "kronknet/utils/hashmap/hashmap.h"
+#include "gnet/macros/optimization.h"
+#include "gnet/utils/hashmap/hashmap.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include "hashmap.h"
 
 KN_API
-knMap* knMap_create(
-    knMapHash hashFunc,
+gnMap* gnMap_create(
+    gnMapHash hashFunc,
     size_t length
 )
 {
-    knMap *map = NULL;
+    gnMap *map = NULL;
 
     if (length < 1) {
         return NULL;
     }
-    map = calloc(1, sizeof(knMap));
+    map = calloc(1, sizeof(gnMap));
     if (!map) {
         return NULL;
     }
     map->hash = hashFunc;
     map->size = length;
-    map->raw = calloc(map->size, sizeof(knMapNode *));
+    map->raw = calloc(map->size, sizeof(gnMapNode *));
     if (!map->raw) {
         free(map);
         return NULL;

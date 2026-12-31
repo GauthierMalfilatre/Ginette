@@ -6,14 +6,14 @@
 */
 #ifndef KRONKNET_SERVER_IMPL_H
     #define KRONKNET_SERVER_IMPL_H
-    #include "kronknet/callback/callback.h"
-    #include "kronknet/macros/types.h"
+    #include "gnet/callback/callback.h"
+    #include "gnet/macros/types.h"
     #include <stdbool.h>
     #include <stddef.h>
     #include <stdint.h>
-    #include "kronknet/utils/hashmap/hashmap.h"
+    #include "gnet/utils/hashmap/hashmap.h"
     #include "pool/pool.h"
-    #include "kronknet/macros/types.h"
+    #include "gnet/macros/types.h"
     #include "../utils/logger/logger.h"
 
     #define KN_MAX_EVENTS 1024  //!< Max events returned by one epoll_wait
@@ -27,7 +27,7 @@
  * @return KNEVTKICK if conn has been kicked (and destroyed)
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef int (*knServer_onPollinHook)(knServer *server, knConnection *conn);
+typedef int (*gnServer_onPollinHook)(gnServer *server, gnConnection *conn);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -38,7 +38,7 @@ typedef int (*knServer_onPollinHook)(knServer *server, knConnection *conn);
  * @note  conn does not serve in UDP mode
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef int (*knServer_onPolloutHook)(knServer *server, knConnection *conn);
+typedef int (*gnServer_onPolloutHook)(gnServer *server, gnConnection *conn);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -47,7 +47,7 @@ typedef int (*knServer_onPolloutHook)(knServer *server, knConnection *conn);
  * @brief Declaration of Cleanup hook (clear inactive connections)
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef void (*knServer_onCleanupHook)(knServer *server);
+typedef void (*gnServer_onCleanupHook)(gnServer *server);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -56,7 +56,7 @@ typedef void (*knServer_onCleanupHook)(knServer *server);
  * @brief Declaration of Destruction hook
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef void (*knServer_onDestructionHook)(knServer *server);
+typedef void (*gnServer_onDestructionHook)(gnServer *server);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -67,23 +67,23 @@ typedef void (*knServer_onDestructionHook)(knServer *server);
  * @brief   Server structure, containing necessary datas: epoll pool, addr, ...
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef struct kronknet_server_s {
+typedef struct gnet_server_s {
 
-    knFlags                 flags;                //!< The flags given at creation
-    knBool                  running;              //!< Is the server running
-    knSocket                fd;                   //!< The fd of the server socket
+    gnFlags                 flags;                //!< The flags given at creation
+    gnBool                  running;              //!< Is the server running
+    gnSocket                fd;                   //!< The fd of the server socket
     struct sockaddr_in      addr;                 //!< The address of the server
-    knPool                  pool;                 //!< The epoll pool of fds to look on
+    gnPool                  pool;                 //!< The epoll pool of fds to look on
     void*                   user_ptr;             //!< Data like a struct given by the user
 
-    knServer_OnConnect_t    onConnection;         //!< onConnection callback
-    knServer_OnRead_t       onRead;               //!< onRead callback
-    knServer_OnWrite_t      onWrite;              //!< onWrite callback
-    knServer_OnDisconnect_t onDisconnect;         //!< onDisconnect callback
+    gnServer_OnConnect_t    onConnection;         //!< onConnection callback
+    gnServer_OnRead_t       onRead;               //!< onRead callback
+    gnServer_OnWrite_t      onWrite;              //!< onWrite callback
+    gnServer_OnDisconnect_t onDisconnect;         //!< onDisconnect callback
 
     char                    ip[INET_ADDRSTRLEN];  //!< The ip as a string
 
-    knLoggerData            logger;               //!< The logger data
+    gnLoggerData            logger;               //!< The logger data
     uint64_t                connection_timeout;   //!< The max seconds the connections can rest withoud sending data (default: UDP = 30,000, TCP = 180,000)
 
     union {
@@ -91,27 +91,27 @@ typedef struct kronknet_server_s {
         struct {} on_tcp;  //!< Specific on TCP (maybe later were gonna add smth)
         struct {
 
-            knMap* connections;  //!< The hashmap that contains knConnections
+            gnMap* connections;  //!< The hashmap that contains gnConnections
 
         } on_udp;  //!< Specific on UDP
 
     };  //!< The union to switch between protocols
-    knServer_onPollinHook      onPollinHook;   //!< on pollin hook
-    knServer_onPolloutHook     onPolloutHook;  //!< on pollout hook
-    knServer_onCleanupHook     onCleanupHook;  //!< on cleanup hook
-    knServer_onDestructionHook onDestroyHook;  //!< on destruction hook
+    gnServer_onPollinHook      onPollinHook;   //!< on pollin hook
+    gnServer_onPolloutHook     onPolloutHook;  //!< on pollout hook
+    gnServer_onCleanupHook     onCleanupHook;  //!< on cleanup hook
+    gnServer_onDestructionHook onDestroyHook;  //!< on destruction hook
 
-} knServer;
+} gnServer;
 ///////////////////////////////////////////////////////////////////////////////
 
 
 // TODO: Documentation
 
 // NOTE: ON TCP
-void knServer_kick(knServer *server, knConnection *conn);
-void knServer_kickAtIndex(knServer *server, size_t idx);
+void gnServer_kick(gnServer *server, gnConnection *conn);
+void gnServer_kickAtIndex(gnServer *server, size_t idx);
 
-int knServer_onPollinUDP(knServer *server);
+int gnServer_onPollinUDP(gnServer *server);
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
@@ -123,7 +123,7 @@ int knServer_onPollinUDP(knServer *server);
  * @return 0 on success, -1 on failure.
  */
 ///////////////////////////////////////////////////////////////////////////////
-int knServer_init(knServer *server, knPort port, knFlags flags);
+int gnServer_init(gnServer *server, gnPort port, gnFlags flags);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -134,7 +134,7 @@ int knServer_init(knServer *server, knPort port, knFlags flags);
  * @param server The server to clear.
  */
 ///////////////////////////////////////////////////////////////////////////////
-void knServer_clear(knServer *server);
+void gnServer_clear(gnServer *server);
 ///////////////////////////////////////////////////////////////////////////////
 
 #endif /* KRONKNET_SERVER_IMPL_H */

@@ -5,15 +5,15 @@
 ** Init a KRONKNET buffer
 */
 #include "rbuff.h"
-#include "kronknet/utils/rbuff/rbuff.h"
+#include "gnet/utils/rbuff/rbuff.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include "errno.h"
 
-int knRBuff_init(
-    knRBuff *buff,
+int gnRBuff_init(
+    gnRBuff *buff,
     size_t size
 )
 {

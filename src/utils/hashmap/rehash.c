@@ -4,25 +4,25 @@
 ** File description:
 ** reHash
 */
-#include "kronknet/utils/hashmap/hashmap.h"
+#include "gnet/utils/hashmap/hashmap.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include "hashmap.h"
 
 // NOTE: Call when load factor > 0.75
-int knMap_reHash(
-    knMap* map,
+int gnMap_reHash(
+    gnMap* map,
     size_t newSize
 )
 {
-    knMapNode** newRaw = NULL;
+    gnMapNode** newRaw = NULL;
     size_t newIndex;
-    knMapNode *next, *current;
+    gnMapNode *next, *current;
 
     if (!map || newSize == 0 || !map->hash)
         return -1;
-    newRaw = calloc(newSize, sizeof(knMapNode *));
+    newRaw = calloc(newSize, sizeof(gnMapNode *));
     if (!newRaw)
         return -1;
     for (size_t i = 0; i < map->size; ++i) {

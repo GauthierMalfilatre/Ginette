@@ -8,6 +8,6 @@
     #define KRONKNET_CONNECTION_UDP_H
     #include "../../connection.h"
 
-int knConnection_udpSendHook(knConnection *conn, const void *data, size_t size);
+int gnConnection_udpSendHook(gnConnection *conn, const void *data, size_t size);
 
 #endif /* KRONKNET_CONNECTION_UDP_H */

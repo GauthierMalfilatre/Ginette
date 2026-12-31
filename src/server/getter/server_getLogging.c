@@ -4,24 +4,24 @@
 ** File description:
 ** Get server logs related
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/macros/types.h"
-#include "kronknet/server/server.h"
+#include "gnet/callback/callback.h"
+#include "gnet/macros/types.h"
+#include "gnet/server/server.h"
 #include "../server.h"
 #include <stdio.h>
 
 KN_API
-knLogLevel knServer_getLogLevel(
-    const knServer *server
+gnLogLevel gnServer_getLogLevel(
+    const gnServer *server
 )
 {
     if (!server)
-        return knLogNone;
+        return gnLogNone;
     return server->logger.log_level;
 }
 
-FILE *knServer_getLogOutput(
-    const knServer *server
+FILE *gnServer_getLogOutput(
+    const gnServer *server
 )
 {
     if (!server)

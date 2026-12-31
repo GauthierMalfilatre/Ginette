@@ -4,28 +4,28 @@
 ** File description:
 ** Set the logging, on or off.
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/macros/optimization.h"
-#include "kronknet/macros/types.h"
+#include "gnet/callback/callback.h"
+#include "gnet/macros/optimization.h"
+#include "gnet/macros/types.h"
 #include <stdarg.h>
 #include <stdbool.h>
 #include "../server.h"
 
 KN_API
-void knServer_setLogLevel(
-    knServer *server,
-    knLogLevel level
+void gnServer_setLogLevel(
+    gnServer *server,
+    gnLogLevel level
 )
 {
-    if (!server || level < knLogTrace || level > knLogFatal) {
+    if (!server || level < gnLogTrace || level > gnLogFatal) {
         return;
     }
     server->logger.log_level = level;
 }
 
 KN_API
-void knServer_setLogOutput(
-    knServer *server,
+void gnServer_setLogOutput(
+    gnServer *server,
     FILE *output
 )
 {

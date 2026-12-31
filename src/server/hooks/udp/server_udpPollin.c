@@ -5,22 +5,22 @@
 ** Server udp pollin hook
 */
 #include "../../server.h"
-#include "kronknet/macros/errdef.h"
-#include "kronknet/macros/optimization.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/macros/optimization.h"
 #include <stddef.h>
 #include "../../../connection/connection.h"
-#include "kronknet/utils/monotonic.h"
+#include "gnet/utils/monotonic.h"
 #include "../../../server/server.h"
 
-int knServer_udpPollinHook(
-    knServer* server,
-    knConnection *evtconn KN_UNUSED
+int gnServer_udpPollinHook(
+    gnServer* server,
+    gnConnection *evtconn KN_UNUSED
 )
 {
     struct sockaddr_in addr = {};
     socklen_t addr_len = sizeof(addr);
     uint8_t buffer[KNBUFFSIZ] = {0};
-    knConnection *conn = NULL;
+    gnConnection *conn = NULL;
     ssize_t reads = recvfrom(server->fd, buffer, sizeof(buffer),
         0, (struct sockaddr *)&addr, &addr_len);
 
@@ -28,15 +28,15 @@ int knServer_udpPollinHook(
         return KNEVTOK;
     }
     uint64_t key = ((uint64_t)addr.sin_addr.s_addr << 32 | (uint64_t)addr.sin_port);
-    conn = knMap_search(server->on_udp.connections, key);
+    conn = gnMap_search(server->on_udp.connections, key);
     if (!conn) {
-        conn = knConnection_create(&addr, server->flags);
+        conn = gnConnection_create(&addr, server->flags);
         if (!conn)
             return KNEVTMEM;
         conn->fd = server->fd;
         conn->epollfd = server->pool.epollfd;
-        if (knMap_insert(server->on_udp.connections, key,
-            conn, (knMapDeleter)&knConnection_destroy) == -1)
+        if (gnMap_insert(server->on_udp.connections, key,
+            conn, (gnMapDeleter)&gnConnection_destroy) == -1)
             return KNEVTERR;
         if (server->onConnection)
             server->onConnection(server, conn);

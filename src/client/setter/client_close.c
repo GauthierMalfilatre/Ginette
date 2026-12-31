@@ -4,19 +4,19 @@
 ** File description:
 ** et client data
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/client/client.h"
-#include "kronknet/macros/types.h"
+#include "gnet/callback/callback.h"
+#include "gnet/client/client.h"
+#include "gnet/macros/types.h"
 #include <stdbool.h>
 #include "../client.h"
 
 KN_API
-void knClient_close(
-    knClient *client
+void gnClient_close(
+    gnClient *client
 )
 {
     if (!client) {
         return;
     }
-    client->running = knFalse;
+    client->running = gnFalse;
 }

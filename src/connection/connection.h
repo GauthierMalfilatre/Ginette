@@ -6,16 +6,16 @@
 */
 #ifndef KRONKNET_CONNECTION_IMPL_H
     #define KRONKNET_CONNECTION_IMPL_H
-    #include "kronknet/callback/callback.h"
-    #include "kronknet/macros/types.h"
-    #include "kronknet/utils/rbuff/rbuff.h"
+    #include "gnet/callback/callback.h"
+    #include "gnet/macros/types.h"
+    #include "gnet/utils/rbuff/rbuff.h"
     #include <stdbool.h>
     #include <stddef.h>
     #include <netinet/in.h>
     #include <stdint.h>
     #include <sys/socket.h>
 
-typedef int (*knConnection_sendHook)(knConnection *, const void *, size_t);
+typedef int (*gnConnection_sendHook)(gnConnection *, const void *, size_t);
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
@@ -25,35 +25,35 @@ typedef int (*knConnection_sendHook)(knConnection *, const void *, size_t);
  *          generic ptr to connection information (given by user)
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef struct kronknet_connection_s {
+typedef struct gnet_connection_s {
 
-    knBool                disconnected;        //!< Is disconnected ?
-    knSocket              fd;                  //!< The fd of the client (or the server in UDP mode)
-    knFlags               flags;               //!< The flags
+    gnBool                disconnected;        //!< Is disconnected ?
+    gnSocket              fd;                  //!< The fd of the client (or the server in UDP mode)
+    gnFlags               flags;               //!< The flags
     size_t                id;                  //!< The id of the connection ( !same as fd )
     socklen_t             addr_length;         //!< The length of the addr
     struct sockaddr_in    addr;                //!< The actual addr
-    knPort                port;                //!< The port using by the connection
+    gnPort                port;                //!< The port using by the connection
     char                  ip[INET_ADDRSTRLEN]; //!< The well-formated ip adrr
     uint64_t              last_data;           //!< The last time (ms)
     void                 *user_ptr;            //!< The user datas (eg User struct ...)
-    knRBuff              *out_buff;            //!< The out buffer    
-    knConnection_sendHook sendHook;            //!< The send hook
+    gnRBuff              *out_buff;            //!< The out buffer    
+    gnConnection_sendHook sendHook;            //!< The send hook
     int                   epollfd;             //!< The epoll fd of the server pool
     union {
         struct {} on_udp;  //!< On UDP datas
         struct {} on_tcp;  //!< On tcp datas
     };
 
-} knConnection;
+} gnConnection;
 ///////////////////////////////////////////////////////////////////////////////
 
 // TODO: Documentation
-knConnection *knConnection_accept(const knServer *server);
-void knConnection_destroy(knConnection *conn);
+gnConnection *gnConnection_accept(const gnServer *server);
+void gnConnection_destroy(gnConnection *conn);
 
-knConnection *knConnection_create(const struct sockaddr_in* addr, knFlags flags);
+gnConnection *gnConnection_create(const struct sockaddr_in* addr, gnFlags flags);
 
-int knConnection_setEvents(knConnection *conn, uint32_t events);
+int gnConnection_setEvents(gnConnection *conn, uint32_t events);
 
 #endif /* KRONKNET_CONNECTION_IMPL_H */

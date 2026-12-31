@@ -4,30 +4,30 @@
 ** File description:
 ** Create client structure
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/client/client.h"
-#include "kronknet/macros/errdef.h"
+#include "gnet/callback/callback.h"
+#include "gnet/client/client.h"
+#include "gnet/macros/errdef.h"
 #include <arpa/inet.h>
 #include <stdlib.h>
 #include <stddef.h>
 #include <sys/socket.h>
 #include <unistd.h>
 #include "../client.h"
-#include "kronknet/macros/types.h"
+#include "gnet/macros/types.h"
 
 KN_API
-knClient *knClient_create(
-    knFlags flags
+gnClient *gnClient_create(
+    gnFlags flags
 )
 {
-    knClient *client = NULL;
+    gnClient *client = NULL;
 
-    client = calloc(1, sizeof(knClient));
+    client = calloc(1, sizeof(gnClient));
     if (!client) {
         return NULL;
     }
-    if (knClient_init(client, flags) != KNEVTOK) {
-        knClient_destroy(client);
+    if (gnClient_init(client, flags) != KNEVTOK) {
+        gnClient_destroy(client);
         return NULL;
     }
     return client;

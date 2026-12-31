@@ -4,13 +4,13 @@
 ** File description:
 ** Init the server
 */
-#include "kronknet/macros/errdef.h"
-#include "kronknet/callback/callback.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/callback/callback.h"
 #include "../pool/pool.h"
 #include "../server.h"
-#include "kronknet/macros/types.h"
+#include "gnet/macros/types.h"
 #include <arpa/inet.h>
-#include <kronknet/utils/hashmap/hashmap.h>
+#include <gnet/utils/hashmap/hashmap.h>
 #include <netinet/in.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -23,7 +23,7 @@
 #include "../hooks/tcp/tcp.h"
 #include "../hooks/udp/udp.h"
 
-static int __knServer_nonBlocking(
+static int __gnServer_nonBlocking(
     int fd
 )
 {
@@ -40,9 +40,9 @@ static int __knServer_nonBlocking(
     return KNEVTOK;
 }
 
-static int __knServer_bind(
-    knServer *server,
-    knPort port
+static int __gnServer_bind(
+    gnServer *server,
+    gnPort port
 )
 {
     int opt = 1;
@@ -70,9 +70,9 @@ static int __knServer_bind(
     return KNEVTOK;
 }
 
-static void __knServer_basics(
-    knServer *server,
-    knFlags flags
+static void __gnServer_basics(
+    gnServer *server,
+    gnFlags flags
 )
 {
     server->flags = flags;
@@ -82,35 +82,35 @@ static void __knServer_basics(
     server->onWrite = NULL;
     server->onRead = NULL;
     server->onDisconnect = NULL;
-    server->logger = (knLoggerData){
+    server->logger = (gnLoggerData){
         .out = NULL,
-        .log_level = knLogNone,
+        .log_level = gnLogNone,
     };
 }
 
-static void __knServer_initHooks(
-    knServer *server
+static void __gnServer_initHooks(
+    gnServer *server
 )
 {
-    if (server->flags & knTCP) {
+    if (server->flags & gnTCP) {
         server->connection_timeout = 180000;
-        server->onPollinHook  = &knServer_tcpPollinHook;
-        server->onPolloutHook = &knServer_tcpPolloutHook;
-        server->onCleanupHook = &knServer_tcpCleanupHook;
+        server->onPollinHook  = &gnServer_tcpPollinHook;
+        server->onPolloutHook = &gnServer_tcpPolloutHook;
+        server->onCleanupHook = &gnServer_tcpCleanupHook;
         server->onDestroyHook = NULL;
-    } else if (server->flags & knUDP) {
+    } else if (server->flags & gnUDP) {
         server->connection_timeout = 30000;
-        server->onPollinHook  = &knServer_udpPollinHook;
-        server->onPolloutHook = &knServer_udpPolloutHook;
-        server->onCleanupHook = &knServer_udpCleanupHook;
-        server->onDestroyHook = &knServer_udpDestroyHook;
+        server->onPollinHook  = &gnServer_udpPollinHook;
+        server->onPolloutHook = &gnServer_udpPolloutHook;
+        server->onCleanupHook = &gnServer_udpCleanupHook;
+        server->onDestroyHook = &gnServer_udpDestroyHook;
     }
 }
 
-int knServer_init(
-    knServer *server,
-    knPort port,
-    knFlags flags
+int gnServer_init(
+    gnServer *server,
+    gnPort port,
+    gnFlags flags
 )
 {
     // NOTE: By default, protocol is TCP
@@ -119,14 +119,14 @@ int knServer_init(
     if (!server)
         return KNEVTERR;
 
-    __knServer_basics(server, flags);
-    __knServer_initHooks(server);
+    __gnServer_basics(server, flags);
+    __gnServer_initHooks(server);
 
-    if (flags & knTCP && flags & knUDP) {
+    if (flags & gnTCP && flags & gnUDP) {
         return KNEVTARGS;
     }
-    if (flags & knTCP) type = SOCK_STREAM;
-    else if (flags & knUDP) type = SOCK_DGRAM;
+    if (flags & gnTCP) type = SOCK_STREAM;
+    else if (flags & gnUDP) type = SOCK_DGRAM;
 
     server->fd = socket(AF_INET, type, 0);
 
@@ -134,12 +134,12 @@ int knServer_init(
         return KNEVTNET;
     }
 
-    if (__knServer_nonBlocking(server->fd) != KNEVTOK) {
+    if (__gnServer_nonBlocking(server->fd) != KNEVTOK) {
         close(server->fd);
         return KNEVTNET;
     }
 
-    if (__knServer_bind(server, port) != KNEVTOK) {
+    if (__gnServer_bind(server, port) != KNEVTOK) {
         close(server->fd);
         return KNEVTNET;
     }
@@ -151,23 +151,23 @@ int knServer_init(
         }
     }
 
-    if (knPool_init(&server->pool) != KNEVTOK) {
+    if (gnPool_init(&server->pool) != KNEVTOK) {
         close(server->fd);
         return KNEVTERR;
     }
 
-    if (server->flags & knUDP) {
-        server->on_udp.connections = knMap_create(knMap_basicHash, 8);
+    if (server->flags & gnUDP) {
+        server->on_udp.connections = gnMap_create(gnMap_basicHash, 8);
         if (!server->on_udp.connections) {
-            knPool_clear(&server->pool);
+            gnPool_clear(&server->pool);
             close(server->fd);
             return KNEVTMEM;
         }
     }
 
     // NOTE: The server is registered with a NULL connection (data.ptr)
-    if (knPool_registerFd(&server->pool, server->fd, NULL, EPOLLIN) != KNEVTOK) {
-        knPool_clear(&server->pool);
+    if (gnPool_registerFd(&server->pool, server->fd, NULL, EPOLLIN) != KNEVTOK) {
+        gnPool_clear(&server->pool);
         close(server->fd);
         return KNEVTNET;
     }

@@ -4,8 +4,8 @@
 ** File description:
 ** Unregister an fd for the server's epoll
 */
-#include "kronknet/macros/errdef.h"
-#include "kronknet/macros/types.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/macros/types.h"
 #include "pool.h"
 #include <stddef.h>
 #include <stdlib.h>
@@ -13,9 +13,9 @@
 #include <sys/epoll.h>
 #include "../../connection/connection.h"
 
-int knPool_unregister(
-    knPool *pool,
-    knSocket fd
+int gnPool_unregister(
+    gnPool *pool,
+    gnSocket fd
 )
 {
     if (!pool || fd == -1) {
@@ -23,14 +23,14 @@ int knPool_unregister(
     }
     for (size_t i = 0; i < pool->count; ++i) {
         if (pool->conns[i] && pool->conns[i]->fd == fd) {
-            return knPool_unregisterAtIndex(pool, i);
+            return gnPool_unregisterAtIndex(pool, i);
         }
     }
     return KNEVTERR;
 }
 
-int knPool_unregisterAtIndex(
-    knPool *pool,
+int gnPool_unregisterAtIndex(
+    gnPool *pool,
     size_t index
 )
 {

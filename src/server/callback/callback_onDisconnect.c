@@ -4,15 +4,15 @@
 ** File description:
 ** Set onDisconection callback
 */
-#include "kronknet/macros/errdef.h"
-#include "kronknet/callback/callback.h"
-#include "kronknet/server/server.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/callback/callback.h"
+#include "gnet/server/server.h"
 #include "../server.h"
 
 KN_API
-int knServer_setOnDisconnect(
-    knServer *server,
-    knServer_OnDisconnect_t callback
+int gnServer_setOnDisconnect(
+    gnServer *server,
+    gnServer_OnDisconnect_t callback
 )
 {
     if (!server) {

@@ -4,9 +4,9 @@
 ** File description:
 ** Register an fd for the server's pool
 */
-#include "kronknet/connection/connection.h"
-#include "kronknet/macros/errdef.h"
-#include "kronknet/macros/types.h"
+#include "gnet/connection/connection.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/macros/types.h"
 #include "pool.h"
 #include <stddef.h>
 #include <stdlib.h>
@@ -14,8 +14,8 @@
 #include <sys/epoll.h>
 #include "../../connection/connection.h"
 
-static int __knPool_ensureCapacity(
-    knPool *pool,
+static int __gnPool_ensureCapacity(
+    gnPool *pool,
     size_t size
 )
 {
@@ -23,19 +23,19 @@ static int __knPool_ensureCapacity(
         return KNEVTARGS;
     }
     while (pool->size < size) {
-        pool->conns = realloc(pool->conns, sizeof(knConnection *) * pool->size * 2);
+        pool->conns = realloc(pool->conns, sizeof(gnConnection *) * pool->size * 2);
         if (pool->conns == NULL)
             return KNEVTMEM;
-        memset(&pool->conns[pool->size], 0, sizeof(knConnection *) * pool->size);
+        memset(&pool->conns[pool->size], 0, sizeof(gnConnection *) * pool->size);
         pool->size *= 2;
     }
     return KNEVTOK;
 }
 
-int knPool_registerFd(
-    knPool *pool,
-    knSocket fd,
-    knConnection *conn,
+int gnPool_registerFd(
+    gnPool *pool,
+    gnSocket fd,
+    gnConnection *conn,
     uint32_t events
 )
 {
@@ -49,7 +49,7 @@ int knPool_registerFd(
         return KNEVTARGS;
     }
     new_count = pool->count + 1;
-    int err = __knPool_ensureCapacity(pool, new_count);
+    int err = __gnPool_ensureCapacity(pool, new_count);
     if (err != KNEVTOK) {
         return err;
     }
@@ -64,10 +64,10 @@ int knPool_registerFd(
     return KNEVTOK;
 }
 
-int knPool_modifyFd(
-    knPool *pool,
-    knSocket fd,
-    knConnection *conn,
+int gnPool_modifyFd(
+    gnPool *pool,
+    gnSocket fd,
+    gnConnection *conn,
     uint32_t events
 )
 {

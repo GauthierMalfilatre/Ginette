@@ -2,15 +2,15 @@
 ** FREE PROJECT, 2026
 ** KRONKNET
 ** File description:
-** knRBuff_find impl
+** gnRBuff_find impl
 */
-#include "kronknet/utils/rbuff/rbuff.h"
+#include "gnet/utils/rbuff/rbuff.h"
 #include <string.h>
 #include <stddef.h>
 #include "rbuff.h"
 
-ssize_t knRBuff_find(
-    const knRBuff *buff,
+ssize_t gnRBuff_find(
+    const gnRBuff *buff,
     const uint8_t *data,
     size_t size
 )
@@ -18,7 +18,7 @@ ssize_t knRBuff_find(
     if (!buff || !data || size == 0) {
         return -1;
     }
-    size_t total = knRBuff_usage(buff);
+    size_t total = gnRBuff_usage(buff);
     if (size > total) {
         return -1;
     }

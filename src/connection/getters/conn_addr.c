@@ -5,13 +5,13 @@
 ** Get the addr (ip | port) of the connection
 */
 #include "../connection.h"
-#include "kronknet/connection/connection.h"
-#include "kronknet/macros/types.h"
+#include "gnet/connection/connection.h"
+#include "gnet/macros/types.h"
 #include <stdint.h>
 
 KN_API
-const char *knConnection_getIp(
-    const knConnection *conn
+const char *gnConnection_getIp(
+    const gnConnection *conn
 )
 {
     if (!conn) {
@@ -21,8 +21,8 @@ const char *knConnection_getIp(
 }
 
 KN_API
-knPort knConnection_getPort(
-    const knConnection *conn
+gnPort gnConnection_getPort(
+    const gnConnection *conn
 )
 {
     if (!conn) {

@@ -4,14 +4,14 @@
 ** File description:
 ** Get the ip of the server (but useless asf)
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/macros/optimization.h"
-#include "kronknet/server/server.h"
+#include "gnet/callback/callback.h"
+#include "gnet/macros/optimization.h"
+#include "gnet/server/server.h"
 #include "../server.h"
 
 KN_API
-const char *knServer_getIp(
-    const knServer *server
+const char *gnServer_getIp(
+    const gnServer *server
 )
 {
     if (!server)

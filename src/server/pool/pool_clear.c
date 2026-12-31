@@ -10,8 +10,8 @@
 #include <unistd.h>
 #include "../../connection/connection.h"
 
-void knPool_clear(
-    knPool *pool
+void gnPool_clear(
+    gnPool *pool
 )
 {
     if (!pool) {
@@ -19,7 +19,7 @@ void knPool_clear(
     }
     if (pool->conns) {
         for (size_t i = 0; i < pool->count; ++i){
-            knConnection_destroy(pool->conns[i]);
+            gnConnection_destroy(pool->conns[i]);
         }
         free(pool->conns);
         pool->conns = NULL;

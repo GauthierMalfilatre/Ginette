@@ -5,13 +5,13 @@
 ** Send message to a connection
 */
 #include "../connection.h"
-#include "kronknet/macros/errdef.h"
-#include "kronknet/macros/types.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/macros/types.h"
 #include <stddef.h>
 #include <sys/epoll.h>
 
-int knConnection_setEvents(
-    knConnection *conn,
+int gnConnection_setEvents(
+    gnConnection *conn,
     uint32_t events
 )
 {
@@ -22,7 +22,7 @@ int knConnection_setEvents(
     }
     // NOTE: In UDP, conn->fd is the server socket, so data.ptr stays NULL
     ev.events = events;
-    ev.data.ptr = (conn->flags & knUDP) ? NULL : conn;
+    ev.data.ptr = (conn->flags & gnUDP) ? NULL : conn;
     if (epoll_ctl(conn->epollfd, EPOLL_CTL_MOD, conn->fd, &ev) == -1) {
         return KNEVTNET;
     }

@@ -4,9 +4,9 @@
 ** File description:
 ** Send data to server
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/macros/errdef.h"
-#include "kronknet/utils/rbuff/rbuff.h"
+#include "gnet/callback/callback.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/utils/rbuff/rbuff.h"
 #include <asm-generic/errno-base.h>
 #include <asm-generic/errno.h>
 #include <errno.h>
@@ -14,12 +14,12 @@
 #include <sys/poll.h>
 #include <sys/socket.h>
 #include <unistd.h>
-#include "kronknet/client/client.h"
+#include "gnet/client/client.h"
 #include "client.h"
 
 KN_API
-int knClient_sendServer(
-    knClient *client,
+int gnClient_sendServer(
+    gnClient *client,
     const void *data,
     size_t size
 )
@@ -29,15 +29,15 @@ int knClient_sendServer(
     }
     ssize_t written = 0;
     const uint8_t *byte_ptr = (const uint8_t *)data;
-    if (client->flags & knUDP) {
-        // A datagram is sent whole, now, or dropped when the socket is full (see knConnection_udpSendHook)
+    if (client->flags & gnUDP) {
+        // A datagram is sent whole, now, or dropped when the socket is full (see gnConnection_udpSendHook)
         written = send(client->fd, data, size, MSG_NOSIGNAL);
         if (written == -1 && errno != EAGAIN && errno != EWOULDBLOCK) {
             return KNEVTKICK;
         }
         return KNEVTOK;
     }
-    if (knRBuff_isEmpty(client->buff)) {
+    if (gnRBuff_isEmpty(client->buff)) {
         written = send(client->fd, data, size, MSG_NOSIGNAL);
         if (written > 0) {
             if ((size_t)written == size) {
@@ -51,10 +51,10 @@ int knClient_sendServer(
         }
     }
     size_t remaining = size - written;
-    if (knRBuff_remaining(client->buff) < remaining) {
+    if (gnRBuff_remaining(client->buff) < remaining) {
         return KNEVTKICK;
     }
-    if (knRBuff_push(client->buff, byte_ptr + written, remaining) == -1) {
+    if (gnRBuff_push(client->buff, byte_ptr + written, remaining) == -1) {
         return KNEVTERR;
     }
     

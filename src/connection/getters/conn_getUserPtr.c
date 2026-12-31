@@ -5,12 +5,12 @@
 ** Destroy a connection
 */
 #include "../connection.h"
-#include "kronknet/connection/connection.h"
+#include "gnet/connection/connection.h"
 #include <stdlib.h>
 
 KN_API
-void *knConnection_getUserPtr(
-    const knConnection *conn
+void *gnConnection_getUserPtr(
+    const gnConnection *conn
 )
 {
     if (!conn) {

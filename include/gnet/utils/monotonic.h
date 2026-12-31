@@ -5,7 +5,7 @@
 ** Get time in ms from a monotonic clock.
 */
 #pragma once
-#include "kronknet/macros/optimization.h"
+#include "gnet/macros/optimization.h"
 #include <time.h>
 #include <stdint.h>
 

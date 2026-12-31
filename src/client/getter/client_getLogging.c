@@ -4,25 +4,25 @@
 ** File description:
 ** Get logging data
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/client/client.h"
+#include "gnet/callback/callback.h"
+#include "gnet/client/client.h"
 #include "../client.h"
-#include "kronknet/macros/types.h"
+#include "gnet/macros/types.h"
 
 KN_API
-knLogLevel knClient_getLogLevel(
-    const knClient *client
+gnLogLevel gnClient_getLogLevel(
+    const gnClient *client
 )
 {
     if (!client) {
-        return knLogNone;
+        return gnLogNone;
     }
     return client->logger.log_level;
 }
 
 KN_API
-FILE* knClient_getLogOutput(
-    const knClient *client
+FILE* gnClient_getLogOutput(
+    const gnClient *client
 )
 {
     if (!client) {

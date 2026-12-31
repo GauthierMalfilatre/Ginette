@@ -4,14 +4,14 @@
 ** File description:
 ** Run the client
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/client/client.h"
+#include "gnet/callback/callback.h"
+#include "gnet/client/client.h"
 #include "../client.h"
-#include "kronknet/macros/types.h"
+#include "gnet/macros/types.h"
 
 KN_API
-knBool knClient_isRunning(
-    knClient *client
+gnBool gnClient_isRunning(
+    gnClient *client
 )
 {
     return (client && client->running);

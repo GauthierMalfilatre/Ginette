@@ -4,14 +4,14 @@
 ** File description:
 ** Init a KRONKNET buffer
 */
-#include "kronknet/utils/rbuff/rbuff.h"
+#include "gnet/utils/rbuff/rbuff.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "rbuff.h"
 
-knBool knRBuff_isEmpty(
-    const knRBuff *buff
+gnBool gnRBuff_isEmpty(
+    const gnRBuff *buff
 )
 {
-    return knRBuff_usage(buff) == 0;
+    return gnRBuff_usage(buff) == 0;
 }

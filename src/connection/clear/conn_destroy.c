@@ -5,25 +5,25 @@
 ** Destroy a connection
 */
 #include "../connection.h"
-#include "kronknet/connection/connection.h"
-#include "kronknet/macros/types.h"
-#include "kronknet/utils/rbuff/rbuff.h"
+#include "gnet/connection/connection.h"
+#include "gnet/macros/types.h"
+#include "gnet/utils/rbuff/rbuff.h"
 #include <stdlib.h>
 #include <unistd.h>
 
-void knConnection_destroy(
-    knConnection *conn
+void gnConnection_destroy(
+    gnConnection *conn
 )
 {
     if (!conn) {
         return;
     }
-    if ((conn->flags & knTCP) && conn->fd != -1) {
+    if ((conn->flags & gnTCP) && conn->fd != -1) {
         close(conn->fd);
         conn->fd = -1;
     }
     if (conn->out_buff) {
-        knRBuff_destroy(conn->out_buff);
+        gnRBuff_destroy(conn->out_buff);
     }
     free(conn);
 }

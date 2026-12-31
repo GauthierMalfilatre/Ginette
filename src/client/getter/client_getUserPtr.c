@@ -4,13 +4,13 @@
 ** File description:
 ** Get data
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/client/client.h"
+#include "gnet/callback/callback.h"
+#include "gnet/client/client.h"
 #include "../client.h"
 
 KN_API
-void *knClient_getUserPtr(
-    const knClient *client
+void *gnClient_getUserPtr(
+    const gnClient *client
 )
 {
     if (!client) {

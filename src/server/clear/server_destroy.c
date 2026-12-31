@@ -4,19 +4,19 @@
 ** File description:
 ** Destroy the server
 */
-#include "kronknet/server/server.h"
+#include "gnet/server/server.h"
 #include <stdlib.h>
 #include <unistd.h>
 #include "../server.h"
 
 KN_API
-void knServer_destroy(
-    knServer *server
+void gnServer_destroy(
+    gnServer *server
 )
 {
     if (!server) {
         return;
     }
-    knServer_clear(server);
+    gnServer_clear(server);
     free(server);
 }

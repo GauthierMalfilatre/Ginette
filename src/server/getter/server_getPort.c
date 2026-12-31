@@ -4,16 +4,16 @@
 ** File description:
 ** Get the ip of the server (but useless asf)
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/macros/types.h"
-#include "kronknet/server/server.h"
+#include "gnet/callback/callback.h"
+#include "gnet/macros/types.h"
+#include "gnet/server/server.h"
 #include <stdint.h>
 #include <netinet/in.h>
 #include "../server.h"
 
 KN_API
-knPort knServer_getPort(
-    const knServer *server
+gnPort gnServer_getPort(
+    const gnServer *server
 )
 {
     if (!server)

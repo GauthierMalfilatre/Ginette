@@ -8,6 +8,6 @@
     #define KRONKNET_CONNECTION_TCP_H
     #include "../../connection.h"
 
-int knConnection_tcpSendHook(knConnection *conn, const void *data, size_t size);
+int gnConnection_tcpSendHook(gnConnection *conn, const void *data, size_t size);
 
 #endif /* KRONKNET_CONNECTION_TCP_H */

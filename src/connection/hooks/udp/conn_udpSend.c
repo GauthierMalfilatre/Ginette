@@ -5,8 +5,8 @@
 ** Send message to a connection
 */
 #include "../../connection.h"
-#include "kronknet/macros/errdef.h"
-#include "kronknet/utils/rbuff/rbuff.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/utils/rbuff/rbuff.h"
 #include <asm-generic/errno-base.h>
 #include <asm-generic/errno.h>
 #include <errno.h>
@@ -17,8 +17,8 @@
 #include <sys/types.h>
 
 KN_API
-int knConnection_udpSendHook(
-    knConnection *conn,
+int gnConnection_udpSendHook(
+    gnConnection *conn,
     const void *data,
     size_t size
 )
@@ -32,6 +32,6 @@ int knConnection_udpSendHook(
     if (written == -1 && errno != EAGAIN && errno != EWOULDBLOCK) {
         return KNEVTKICK;
     }
-    knConnection_setEvents(conn, EPOLLOUT | EPOLLIN);
+    gnConnection_setEvents(conn, EPOLLOUT | EPOLLIN);
     return KNEVTOK;
 }

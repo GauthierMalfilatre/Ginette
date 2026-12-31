@@ -12,11 +12,11 @@
     #include <netinet/in.h>
     #include <stdbool.h>
 
-typedef struct kronknet_connection_s knConnection;
+typedef struct gnet_connection_s gnConnection;
 
 ///////////////////////////////////////////////////////////////////////////////
 /**
- * @struct  knonknet_pool_s
+ * @struct  gnongnet_pool_s
  *
  * @brief   epoll pool struct, with the connections, size and capacity
  *
@@ -24,14 +24,14 @@ typedef struct kronknet_connection_s knConnection;
  *          (epoll_event.data.ptr == NULL)
  */
 ///////////////////////////////////////////////////////////////////////////////
-typedef struct kronknet_pool_s {
+typedef struct gnet_pool_s {
 
     int            epollfd;  //!< The fd of epoll
-    knConnection **conns;    //!< The connections
+    gnConnection **conns;    //!< The connections
     size_t         size;     //!< The capacity of the pool
     size_t         count;    //!< The number of fds in the pool
 
-} knPool;
+} gnPool;
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -46,7 +46,7 @@ typedef struct kronknet_pool_s {
  * @return        0 on success, -1 otherwise
  */
 ///////////////////////////////////////////////////////////////////////////////
-int knPool_registerFd(knPool *pool, int fd, knConnection *conn, uint32_t events);
+int gnPool_registerFd(gnPool *pool, int fd, gnConnection *conn, uint32_t events);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -61,7 +61,7 @@ int knPool_registerFd(knPool *pool, int fd, knConnection *conn, uint32_t events)
  * @return        0 on success, -1 otherwise
  */
 ///////////////////////////////////////////////////////////////////////////////
-int knPool_modifyFd(knPool *pool, int fd, knConnection *conn, uint32_t events);
+int gnPool_modifyFd(gnPool *pool, int fd, gnConnection *conn, uint32_t events);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -74,7 +74,7 @@ int knPool_modifyFd(knPool *pool, int fd, knConnection *conn, uint32_t events);
  * @return        0 on success, -1 otherwise
  */
 ///////////////////////////////////////////////////////////////////////////////
-int knPool_unregister(knPool *pool, int fd);
+int gnPool_unregister(gnPool *pool, int fd);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -87,7 +87,7 @@ int knPool_unregister(knPool *pool, int fd);
  * @return        0 on success, -1 otherwise
  */
 ///////////////////////////////////////////////////////////////////////////////
-int knPool_unregisterAtIndex(knPool *pool, size_t index);
+int gnPool_unregisterAtIndex(gnPool *pool, size_t index);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -99,7 +99,7 @@ int knPool_unregisterAtIndex(knPool *pool, size_t index);
  * @return        0 on success, -1 otherwise
  */
 ///////////////////////////////////////////////////////////////////////////////
-int knPool_init(knPool *pool);
+int gnPool_init(gnPool *pool);
 ///////////////////////////////////////////////////////////////////////////////
 
 
@@ -111,7 +111,7 @@ int knPool_init(knPool *pool);
  * @return        Returns nothing
  */
 ///////////////////////////////////////////////////////////////////////////////
-void knPool_clear(knPool *pool);
+void gnPool_clear(gnPool *pool);
 ///////////////////////////////////////////////////////////////////////////////
 
 #endif /* KRONKNET_POOL_H */

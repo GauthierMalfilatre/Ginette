@@ -4,15 +4,15 @@
 ** File description:
 ** Peek datas from KRONKNET ring buffer
 */
-#include "kronknet/utils/rbuff/rbuff.h"
+#include "gnet/utils/rbuff/rbuff.h"
 #include <string.h>
 #include <errno.h>
 #include <stddef.h>
 #include <stdint.h>
 #include "rbuff.h"
 
-ssize_t knRBuff_peek(
-    const knRBuff *buff,
+ssize_t gnRBuff_peek(
+    const gnRBuff *buff,
     uint8_t *dest,
     size_t size
 )
@@ -21,7 +21,7 @@ ssize_t knRBuff_peek(
         errno = EINVAL;
         return -1;
     }
-    if (size > knRBuff_usage(buff)) {
+    if (size > gnRBuff_usage(buff)) {
         errno = EAGAIN;
         return -1;
     }

@@ -5,8 +5,8 @@
 ** Accept a new connection
 */
 #include "../connection.h"
-#include "kronknet/connection/connection.h"
-#include "kronknet/server/server.h"
+#include "gnet/connection/connection.h"
+#include "gnet/server/server.h"
 #include <fcntl.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -15,11 +15,11 @@
 #include <unistd.h>
 #include "../../server/server.h"
 
-knConnection *knConnection_accept(
-    const knServer *server
+gnConnection *gnConnection_accept(
+    const gnServer *server
 )
 {
-    knConnection *conn;
+    gnConnection *conn;
     int flags;
     int fd;
     struct sockaddr_in addr;
@@ -32,7 +32,7 @@ knConnection *knConnection_accept(
     flags = fcntl(fd, F_GETFL, 0);
     if (flags != -1)
         fcntl(fd, F_SETFL, flags | O_NONBLOCK);
-    conn = knConnection_create(&addr, server->flags);
+    conn = gnConnection_create(&addr, server->flags);
     if (!conn) {
         close(fd);
         return NULL;

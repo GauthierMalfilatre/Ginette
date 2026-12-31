@@ -4,15 +4,15 @@
 ** File description:
 ** Init poolfd
 */
-#include "kronknet/connection/connection.h"
-#include "kronknet/macros/errdef.h"
+#include "gnet/connection/connection.h"
+#include "gnet/macros/errdef.h"
 #include "pool.h"
 #include <stdlib.h>
 #include <unistd.h>
 #include <sys/epoll.h>
 
-int knPool_init(
-    knPool *pool
+int gnPool_init(
+    gnPool *pool
 )
 {
     if (!pool) {
@@ -20,7 +20,7 @@ int knPool_init(
     }
     pool->count = 0;
     pool->size = 1;
-    pool->conns = calloc(pool->size, sizeof(knConnection *));
+    pool->conns = calloc(pool->size, sizeof(gnConnection *));
     if (!pool->conns) {
         return KNEVTMEM;
     }

@@ -4,27 +4,27 @@
 ** File description:
 ** Create the server
 */
-#include "kronknet/macros/errdef.h"
-#include "kronknet/callback/callback.h"
-#include "kronknet/macros/types.h"
-#include "kronknet/server/server.h"
+#include "gnet/macros/errdef.h"
+#include "gnet/callback/callback.h"
+#include "gnet/macros/types.h"
+#include "gnet/server/server.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include "../server.h"
 
 KN_API
-knServer *knServer_create(
-    knPort port,
-    knFlags flags
+gnServer *gnServer_create(
+    gnPort port,
+    gnFlags flags
 )
 {
-    knServer *server = calloc(1, sizeof(knServer));
+    gnServer *server = calloc(1, sizeof(gnServer));
 
     if (!server) {
         return NULL;
     }
-    if (knServer_init(server, port, flags) != KNEVTOK) {
-        knServer_destroy(server);
+    if (gnServer_init(server, port, flags) != KNEVTOK) {
+        gnServer_destroy(server);
         return NULL;
     }
     return server;

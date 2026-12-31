@@ -4,16 +4,16 @@
 ** File description:
 ** Get logging data
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/client/client.h"
+#include "gnet/callback/callback.h"
+#include "gnet/client/client.h"
 #include "../client.h"
-#include "kronknet/macros/types.h"
+#include "gnet/macros/types.h"
 #include <stdio.h>
 
 KN_API
-void knClient_setLogLevel(
-    knClient *client,
-    knLogLevel level
+void gnClient_setLogLevel(
+    gnClient *client,
+    gnLogLevel level
 )
 {
     if (!client) {
@@ -23,8 +23,8 @@ void knClient_setLogLevel(
 }
 
 KN_API
-void knClient_setLogOutput(
-    knClient *client,
+void gnClient_setLogOutput(
+    gnClient *client,
     FILE *output
 )
 {

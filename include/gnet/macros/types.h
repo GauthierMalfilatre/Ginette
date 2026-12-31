@@ -15,9 +15,9 @@
      * @brief Boolean defintion
      */
     //////////////////////////////////////////////////////////////////////////
-    typedef int knBool;
-    #define knTrue  1
-    #define knFalse 0
+    typedef int gnBool;
+    #define gnTrue  1
+    #define gnFalse 0
     ///////////////////////////////////////////////////////////////////////////
 
 
@@ -26,7 +26,7 @@
      * @brief Port defintion
     */
     ///////////////////////////////////////////////////////////////////////////
-    typedef unsigned short int knPort;
+    typedef unsigned short int gnPort;
     ///////////////////////////////////////////////////////////////////////////
 
 
@@ -36,9 +36,9 @@
     */
     ///////////////////////////////////////////////////////////////////////////
     #ifdef _WIN32
-        #define knSocket SOCKET
+        #define gnSocket SOCKET
     #else
-        #define knSocket int
+        #define gnSocket int
     #endif /* _WIN32 */
     ///////////////////////////////////////////////////////////////////////////
 
@@ -48,18 +48,18 @@
      * @brief Log level definition
      */
     ///////////////////////////////////////////////////////////////////////////
-    typedef enum kronknet_log_level_e {
+    typedef enum gnet_log_level_e {
 
-        knLogTrace = 0,  //!< Level trace
-        knLogDebug,      //!< Level debug
-        knLogInfo,       //!< Level info
-        knLogWarn,       //!< Level warning
-        knLogError,      //!< Level error
-        knLogFatal,      //!< Level fatal
+        gnLogTrace = 0,  //!< Level trace
+        gnLogDebug,      //!< Level debug
+        gnLogInfo,       //!< Level info
+        gnLogWarn,       //!< Level warning
+        gnLogError,      //!< Level error
+        gnLogFatal,      //!< Level fatal
 
-        knLogNone,       //!< None, but useful to know enum size
+        gnLogNone,       //!< None, but useful to gnow enum size
 
-    } knLogLevel;
+    } gnLogLevel;
     ///////////////////////////////////////////////////////////////////////////
 
 
@@ -68,12 +68,12 @@
      * @brief Supported protocol definition
      */
     ///////////////////////////////////////////////////////////////////////////
-    typedef enum kronknet_flags_e {
+    typedef enum gnet_flags_e {
 
-        knTCP = 0x01,  //!< TCP protocol
-        knUDP = 0x02,  //!< UDP protocol
+        gnTCP = 0x01,  //!< TCP protocol
+        gnUDP = 0x02,  //!< UDP protocol
 
-    } knFlags;
+    } gnFlags;
     ///////////////////////////////////////////////////////////////////////////
 
 #endif /* KRONKNET_MACROS_TYPES_H */

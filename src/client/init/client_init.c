@@ -4,9 +4,9 @@
 ** File description:
 ** Initialize client structure
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/client/client.h"
-#include "kronknet/macros/errdef.h"
+#include "gnet/callback/callback.h"
+#include "gnet/client/client.h"
+#include "gnet/macros/errdef.h"
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <stdbool.h>
@@ -15,10 +15,10 @@
 #include <sys/poll.h>
 #include <sys/socket.h>
 #include "../client.h"
-#include "kronknet/macros/types.h"
+#include "gnet/macros/types.h"
 
-static void __knClient_initStatic(
-    knClient *client
+static void __gnClient_initStatic(
+    gnClient *client
 )
 {
     client->onConnection = NULL;
@@ -28,21 +28,21 @@ static void __knClient_initStatic(
     client->running = true;
     client->fd = -1;
     client->events = POLLIN;
-    client->logger = (knLoggerData){
-        .log_level = knLogNone,
+    client->logger = (gnLoggerData){
+        .log_level = gnLogNone,
         .out = NULL,
     };
 }
 
-int knClient_init(
-    knClient *client,
-    knFlags flags
+int gnClient_init(
+    gnClient *client,
+    gnFlags flags
 )
 {
     if (!client) {
         return KNEVTARGS;
     }
-    __knClient_initStatic(client);
+    __gnClient_initStatic(client);
     client->flags = flags;
     return KNEVTOK;
 }

@@ -19,9 +19,9 @@ static const char *__type_names[] = {
 
 };
 
-void knLogger_log(
-    knLoggerData *data,
-    knLogLevel _type,
+void gnLogger_log(
+    gnLoggerData *data,
+    gnLogLevel _type,
     const char *_file,
     int _line,
     const char * restrict _fmt,

@@ -4,14 +4,14 @@
 ** File description:
 ** Stop the server
 */
-#include "kronknet/callback/callback.h"
+#include "gnet/callback/callback.h"
 #include "../server.h"
-#include "kronknet/macros/optimization.h"
+#include "gnet/macros/optimization.h"
 #include <stdbool.h>
 
 KN_API
-void knServer_stop(
-    knServer *server
+void gnServer_stop(
+    gnServer *server
 )
 {
     if (!server)

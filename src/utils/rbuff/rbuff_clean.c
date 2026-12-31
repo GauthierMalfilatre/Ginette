@@ -5,11 +5,11 @@
 ** Clean an KRONKNET buffer
 */
 #include "rbuff.h"
-#include "kronknet/utils/rbuff/rbuff.h"
+#include "gnet/utils/rbuff/rbuff.h"
 #include "stdlib.h"
 
-void knRBuff_clean(
-    knRBuff *buff
+void gnRBuff_clean(
+    gnRBuff *buff
 )
 {
     if (buff->raw_buffer) {

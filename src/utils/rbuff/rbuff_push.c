@@ -4,15 +4,15 @@
 ** File description:
 ** Push datas into KRONKNET ring buffer
 */
-#include "kronknet/utils/rbuff/rbuff.h"
+#include "gnet/utils/rbuff/rbuff.h"
 #include <string.h>
 #include <errno.h>
 #include <stddef.h>
 #include <stdint.h>
 #include "rbuff.h"
 
-ssize_t knRBuff_push(
-    knRBuff *buff,
+ssize_t gnRBuff_push(
+    gnRBuff *buff,
     const uint8_t *src,
     size_t size
 )
@@ -21,7 +21,7 @@ ssize_t knRBuff_push(
         errno = EINVAL;
         return -1;
     }
-    if (size > knRBuff_remaining(buff)) {
+    if (size > gnRBuff_remaining(buff)) {
         errno = ENOBUFS;
         return -1;
     }

@@ -4,19 +4,19 @@
 ** File description:
 ** Destroy client structure
 */
-#include "kronknet/callback/callback.h"
-#include "kronknet/client/client.h"
+#include "gnet/callback/callback.h"
+#include "gnet/client/client.h"
 #include <stdlib.h>
 #include "../client.h"
 
 KN_API
-void knClient_destroy(
-    knClient *client
+void gnClient_destroy(
+    gnClient *client
 )
 {
     if (!client) {
         return;
     }
-    knClient_clear(client);
+    gnClient_clear(client);
     free(client);
 }
