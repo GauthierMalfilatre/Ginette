@@ -53,6 +53,10 @@ fclean: clean
 .PHONY: FC
 re: fclean all
 
+.PHONY: tests
+tests: all
+	@echo "\e[90m→\e[92m Testing..."
+
 .PHONY: cowsay_%
 cowsay_%:
 	@echo " -------"
