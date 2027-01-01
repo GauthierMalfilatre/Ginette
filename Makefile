@@ -42,3 +42,14 @@ fclean: clean
 
 .PHONY: re
 re: fclean all
+
+.PHONY: cowsay_%
+cowsay_%:
+	@echo " -------"
+	@echo "| $(*F) |"
+	@echo " -------"
+	@echo "        \\   ^__^"
+	@echo "         \\  (oo)\\_______"
+	@echo "            (__)\\       )\\/\\"
+	@echo "                ||----w |"
+	@echo "                ||     ||"
