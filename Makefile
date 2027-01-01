@@ -5,10 +5,13 @@
 ## Makefile for ginette cuz I reaaaly don't know how CMake is working...
 ##
 
+include mak/pimp.mak
+
+FFEFE   := $(shell printf "$(1)\n")
 SRC     := $(shell find src/ -name "*.c")
 
 CC      ?= clang
-CFLAGS  := -Wall -Wextra -I include/
+CFLAGS  := -Wall -Wextra -I include/ -MP -MD
 
 OBJ     := $(patsubst src/%.c,build/%.o,$(SRC))
 
@@ -16,6 +19,7 @@ NAME    ?= libgnet.a
 
 DEBUG   ?= 0
 
+# NOTE: Check if we're compiling in debug/release mode
 ifeq ($(DEBUG),1)
 	CFLAGS += -g -pedantic
 else
@@ -26,21 +30,27 @@ endif
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	ar rc $(NAME) $(OBJ)
+	@ar rc $(NAME) $(OBJ)
 
 build/%.o: src/%.c
-	mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@mkdir -p $(dir $@)
+	@echo "\e[90m→\e[33m Building \"$<\" \e[0m"
+	@echo "\e[90m→ Flags:   ($(CFLAGS)) \e[0m"
+	@$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "\e[90m→\e[36m Done!    \"$@\"\e[0m"
 
 .PHONY: clean
 clean:
-	rm -f $(OBJ)
+	@rm -f $(OBJ)
+	@echo "\e[90m→\e[31m Cleaned!"
 
 .PHONY: fclean
 fclean: clean
-	rm -f $(NAME)
+	@echo "\e[90m→ Removing \"$(NAME)\""
+	@rm -f $(NAME)
+	@echo "\e[90m→\e[31m FCleaned!"
 
-.PHONY: re
+.PHONY: FC
 re: fclean all
 
 .PHONY: cowsay_%
