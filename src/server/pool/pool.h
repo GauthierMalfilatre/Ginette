@@ -26,10 +26,10 @@ typedef struct gnet_connection_s gnConnection;
 ///////////////////////////////////////////////////////////////////////////////
 typedef struct gnet_pool_s {
 
-    int            epollfd;  //!< The fd of epoll
     gnConnection **conns;    //!< The connections
     size_t         size;     //!< The capacity of the pool
     size_t         count;    //!< The number of fds in the pool
+    int            epollfd;  //!< The fd of epoll
 
 } gnPool;
 ///////////////////////////////////////////////////////////////////////////////

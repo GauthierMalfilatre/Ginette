@@ -21,18 +21,20 @@
 ///////////////////////////////////////////////////////////////////////////////
 typedef struct gnet_client_s {
 
-    gnFlags                 flags;         //!< The flags of the client
-    gnBool                  running;       //!< Is the client running ??
-    gnSocket                fd;            //!< The file descriptor of the client
-    void*                   user_ptr;      //!< The user data ?
-    gnRBuff*                buff;          //!< The out buffer (when send is not possible)
-    short                   events;        //!< The events
     struct sockaddr_in      addr;          //!< The address of the client
+    gnLoggerData            logger;        //!< The logger context
+
     gnClient_OnConnect_t    onConnection;  //!< The callback when the client is connected
     gnClient_OnRead_t       onRead;        //!< The callback when the client receive data
     gnClient_OnWrite_t      onWrite;       //!< The callback when the client has drained his internal buffer
     gnClient_OnDisconnect_t onDisconnect;  //!< The callback when the client disconnect
-    gnLoggerData            logger;        //!< The logger context
+    void*                   user_ptr;      //!< The user data ?
+    gnRBuff*                buff;          //!< The out buffer (when send is not possible)
+
+    gnFlags                 flags;         //!< The flags of the client
+    gnSocket                fd;            //!< The file descriptor of the client
+    short                   events;        //!< The events
+    gnBool                  running;       //!< Is the client running ??
     union {
         struct {} on_tcp;
         struct {} on_udp;
