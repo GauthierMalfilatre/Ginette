@@ -16,6 +16,7 @@
 #include <sys/socket.h>
 #include "../client.h"
 #include "gnet/macros/types.h"
+#include "gnet/utils/rbuff/rbuff.h"
 
 static void __gnClient_initStatic(
     gnClient *client
@@ -44,5 +45,9 @@ int gnClient_init(
     }
     __gnClient_initStatic(client);
     client->flags = flags;
+    client->buff = gnRBuff_create(GNBUFFSIZ);
+    if (client->buff == NULL) {
+        return GNEVTMEM;
+    }
     return GNEVTOK;
 }

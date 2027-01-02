@@ -57,7 +57,6 @@ int gnClient_sendServer(
     if (gnRBuff_push(client->buff, byte_ptr + written, remaining) == -1) {
         return GNEVTERR;
     }
-    
     client->events |= POLLOUT;
     return GNEVTOK;
 }
