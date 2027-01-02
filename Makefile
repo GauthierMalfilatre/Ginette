@@ -11,13 +11,16 @@ FFEFE    := $(shell printf "$(1)\n")
 SRC      := $(shell find src/ -name "*.c")
 TESTSRC  := $(shell find tests/unit/ -name "*.c")
 
+INCLUDE  := include
+
 CC       ?= clang
-CFLAGS   := -Wall -Wextra -I include/ -MP -MD
+CFLAGS   := -Wall -Wextra -I $(INCLUDE) -MP -MD
 LDFLAGS   = -lm
 
 OBJ      := $(patsubst src/%.c,build/%.o,$(SRC))
 
 NAME     ?= libgnet.a
+LIBNAME   = gnet
 TESTNAME := unit_tests
 
 DEBUG    ?= 0
@@ -33,6 +36,10 @@ endif
 ifeq ($(MAKECMDGOALS), tests)
 	LDFLAGS += -lcriterion
 	LDFLAGS += -L. -lgnet
+endif
+
+ifeq ($(PREFIX),)
+    PREFIX := /usr/local
 endif
 
 .PHONY: all
@@ -57,10 +64,20 @@ clean:
 fclean: clean
 	@echo "\e[90m→ Removing \"$(NAME)\""
 	@rm -f $(NAME)
-	@echo "\e[90m→\e[31m FCleaned!"
+	@echo "\e[90m→\e[31m FCleaned! \e[0m"
 
-.PHONY: FC
+.PHONY: re
 re: fclean all
+
+.PHONY: install
+install: $(NAME)
+	@echo "\e[90m→\e[33m Installing $(NAME) \e[0m"
+	@install -d $(DESTDIR)$(PREFIX)/lib/
+	@install -m 644 $(NAME) $(DESTDIR)$(PREFIX)/lib/
+	@install -d $(DESTDIR)$(PREFIX)/include/$(LIBNAME)/
+	@cp -r $(INCLUDE)/* $(DESTDIR)$(PREFIX)/include/$(LIBNAME)/
+	@find $(DESTDIR)$(PREFIX)/include/$(LIBNAME) -type f -name '*.h' -exec chmod 644 {} +
+	@echo "\e[90m→\e[36m Done!      $(PREFIX) \e[0m"
 
 .PHONY: tests
 tests: all
