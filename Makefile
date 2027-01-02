@@ -7,13 +7,12 @@
 
 include mak/pimp.mak
 
-FFEFE    := $(shell printf "$(1)\n")
 SRC      := $(shell find src/ -name "*.c")
 TESTSRC  := $(shell find tests/unit/ -name "*.c")
 INCLUDE  := include
 
 CC       ?= clang
-CFLAGS   := -Wall -Wextra -I $(INCLUDE) -MP -MD
+CFLAGS   := -Wall -Wextra -I $(INCLUDE) -MP -MD -fvisibility=hidden
 LDFLAGS   = -lm
 
 BUILDDIR ?= build
@@ -30,7 +29,7 @@ DEBUG    ?= 0
 ifeq ($(DEBUG),1)
 	CFLAGS += -g -pedantic
 else
-	CFLAGS += -Werror
+	CFLAGS += -Werror -O3
 endif
 
 # NOTE: Check if we call the tests
