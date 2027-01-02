@@ -3,6 +3,7 @@
 #include "gnet/macros/errdef.h"
 #include <stdio.h>
 
+// NOTE: This callback is called each time a connection is lost (disconnectiong, idling (->udp), ...)
 int chat_cb_on_disconnect(
     __attribute__((unused)) gnServer     * server,
     gnConnection * connection
@@ -10,8 +11,8 @@ int chat_cb_on_disconnect(
 {
     printf(
         "[%zu]! Connection closed\n",
-        gnConnection_getId(connection)
+        gnConnection_getId(connection)  // Get ID of connection
     );
 
-    return GNEVTOK;
+    return GNEVTOK;  // Everything is OKKKK
 }

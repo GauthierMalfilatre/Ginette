@@ -15,10 +15,10 @@ int main(
 
     // NOTE: Setting the callback the server will call when a new connection is etablished
     gnServer_setOnConnect(server, chat_cb_on_connect);
-    
+
     // NOTE: Setting the callback the server will call when a connection close
     gnServer_setOnDisconnect(server, chat_cb_on_disconnect);
-    
+
     // NOTE: Setting the callback the server will call when data is received from a connection
     gnServer_setOnRead(server, chat_cb_on_receive);
 

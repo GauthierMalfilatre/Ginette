@@ -3,19 +3,19 @@
 #include "gnet/macros/errdef.h"
 #include <stdio.h>
 
+// NOTE: This callback is called each time the server receive data from a connection (messages ...)
 int chat_cb_on_receive(
-    __attribute__((unused)) gnConnection * connection,
+    gnConnection * connection,
     const void * data,
     size_t size
 )
 {
     printf(
         "[%zu]: %.*s\n",
-        gnConnection_getId(connection),
+        gnConnection_getId(connection),  // Get ID of connection
         (int)size,
         (const char*)data
     );
-    fflush(stdout);
 
-    return GNEVTOK;
+    return GNEVTOK;  // Everything is OK
 }
