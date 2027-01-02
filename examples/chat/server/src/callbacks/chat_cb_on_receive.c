@@ -2,6 +2,7 @@
 #include "gnet/connection/connection.h"
 #include "gnet/macros/errdef.h"
 #include <stdio.h>
+#include <string.h>
 #include "../../include/chat_server.h"
 
 // NOTE: This callback is called each time the server receive data from a connection (messages ...)
@@ -23,8 +24,12 @@ int chat_cb_on_receive(
         (const char*)data
     );
 
-    // NOTE: Pushing data into ring buffer to send later to other users
-    gnRBuff_push(user->buff, data, size);
+    if (size > 4 && !strncmp((const char *)data, "NAME", 4)) {
+        snprintf(user->name, MAX_NAME, "%.*s#%05zu", (int)((size - 4 - 1) < 10 ? (size - 4 - 1) : 10), (char *)(data + 4), gnConnection_getId(connection));
+    } else {
+        // NOTE: Pushing data into ring buffer to send later to other users
+        gnRBuff_push(user->buff, data, size);
+    }
 
     return GNEVTOK;  // Everything is OK
 }
