@@ -6,6 +6,8 @@
 .cache/
 compile_commands.json
 
+*.log
+
 # Binary and obj files
 Release/
 Debug/
