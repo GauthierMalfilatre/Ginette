@@ -29,7 +29,7 @@ int chat_cb_on_connect(
     ctx->users[ctx->nusers] = malloc(sizeof(struct User));
     ctx->users[ctx->nusers]->connection = connection;
     ctx->users[ctx->nusers]->buff = gnRBuff_create(1024);
-    strncpy(ctx->users[ctx->nusers]->name, "Anonymous", MAX_NAME);
+    snprintf(ctx->users[ctx->nusers]->name, MAX_NAME, "Anonymous#%05zu", gnConnection_getId(connection));
     // NOTE: Setting the user as userPtr for this connection, so we can get it later
     gnConnection_setUserPtr(connection, ctx->users[ctx->nusers]);
     ++ctx->nusers;
