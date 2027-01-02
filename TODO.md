@@ -9,3 +9,5 @@
 - [ ] Update tests & examples (re switching to criterion for more suitability ??)
 - [X] Change API (knXxx -> gnXxx)
 - [ ] Change repo organization inside src/ and include/ : maybe a shared/ alongside of server/ & src/ ?
+- [ ] Refacto to have a common network core between server and client so the P2P should be easier
+- [ ] kronkP2P
