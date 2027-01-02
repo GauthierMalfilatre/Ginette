@@ -10,14 +10,15 @@ include mak/pimp.mak
 FFEFE    := $(shell printf "$(1)\n")
 SRC      := $(shell find src/ -name "*.c")
 TESTSRC  := $(shell find tests/unit/ -name "*.c")
-
 INCLUDE  := include
 
 CC       ?= clang
 CFLAGS   := -Wall -Wextra -I $(INCLUDE) -MP -MD
 LDFLAGS   = -lm
 
-OBJ      := $(patsubst src/%.c,build/%.o,$(SRC))
+BUILDDIR ?= build
+
+OBJ      := $(patsubst src/%.c,$(BUILDDIR)/%.o,$(SRC))
 
 NAME     ?= libgnet.a
 LIBNAME   = gnet
@@ -48,7 +49,7 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	@ar rc $(NAME) $(OBJ)
 
-build/%.o: src/%.c
+$(BUILDDIR)/%.o: src/%.c
 	@mkdir -p $(dir $@)
 	@echo "\e[90m→\e[33m Building \"$<\" \e[0m"
 	@echo "\e[90m→ Flags:   ($(CFLAGS)) \e[0m"
@@ -57,7 +58,9 @@ build/%.o: src/%.c
 
 .PHONY: clean
 clean:
+	@find -name "*.d" -delete
 	@rm -f $(OBJ)
+	@rm -rf $(BUILDDIR)/
 	@echo "\e[90m→\e[31m Cleaned!"
 
 .PHONY: fclean
