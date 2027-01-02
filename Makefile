@@ -7,23 +7,32 @@
 
 include mak/pimp.mak
 
-FFEFE   := $(shell printf "$(1)\n")
-SRC     := $(shell find src/ -name "*.c")
+FFEFE    := $(shell printf "$(1)\n")
+SRC      := $(shell find src/ -name "*.c")
+TESTSRC  := $(shell find tests/unit/ -name "*.c")
 
-CC      ?= clang
-CFLAGS  := -Wall -Wextra -I include/ -MP -MD
+CC       ?= clang
+CFLAGS   := -Wall -Wextra -I include/ -MP -MD
+LDFLAGS   = -lm
 
-OBJ     := $(patsubst src/%.c,build/%.o,$(SRC))
+OBJ      := $(patsubst src/%.c,build/%.o,$(SRC))
 
-NAME    ?= libgnet.a
+NAME     ?= libgnet.a
+TESTNAME := unit_tests
 
-DEBUG   ?= 0
+DEBUG    ?= 0
 
 # NOTE: Check if we're compiling in debug/release mode
 ifeq ($(DEBUG),1)
 	CFLAGS += -g -pedantic
 else
 	CFLAGS += -Werror
+endif
+
+# NOTE: Check if we call the tests
+ifeq ($(MAKECMDGOALS), tests)
+	LDFLAGS += -lcriterion
+	LDFLAGS += -L. -lgnet
 endif
 
 .PHONY: all
@@ -55,7 +64,8 @@ re: fclean all
 
 .PHONY: tests
 tests: all
-	@echo "\e[90m→\e[92m Testing..."
+	@echo "\e[90m→\e[92m Testing...\e[0m"
+	$(CC) -o $(TESTNAME) $(TESTSRC) $(CFLAGS) $(LDFLAGS)
 
 .PHONY: cowsay_%
 cowsay_%:

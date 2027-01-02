@@ -24,6 +24,8 @@ libgnet.so
 test/server/server
 test/client/client
 ex_*
+unit_tests
 
 # Criterion & coverage
 *.gcno
+*.d
