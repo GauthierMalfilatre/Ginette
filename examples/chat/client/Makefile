@@ -1,4 +1,4 @@
-SRC   := $(wildcard src/*.c)
+SRC   := $(shell find src/ -name *.c)
 
 NAME  := ex_chat-client
 CC    ?= clang
