@@ -83,7 +83,7 @@ install: $(NAME)
 	@echo "\e[90m→\e[36m Done!      $(PREFIX) \e[0m"
 
 .PHONY: tests
-tests: all
+tests: $(NAME)
 	@echo "\e[90m→\e[92m Testing...\e[0m"
 	$(CC) -o $(TESTNAME) $(TESTSRC) $(CFLAGS) $(LDFLAGS)
 
