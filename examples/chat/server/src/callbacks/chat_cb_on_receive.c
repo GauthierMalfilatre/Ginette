@@ -2,6 +2,7 @@
 #include "gnet/connection/connection.h"
 #include "gnet/macros/errdef.h"
 #include <stdio.h>
+#include "../../include/chat_server.h"
 
 // NOTE: This callback is called each time the server receive data from a connection (messages ...)
 int chat_cb_on_receive(
@@ -10,12 +11,19 @@ int chat_cb_on_receive(
     size_t size
 )
 {
+    // Get user from connection to have its name 
+    struct User * user = gnConnection_getUserPtr(connection);
+
     printf(
-        "[%zu]: %.*s\n",
+        "[%zu](%.*s): %.*s\n",
         gnConnection_getId(connection),  // Get ID of connection
+        MAX_NAME,
+        user->name,
         (int)size,
         (const char*)data
     );
+
+    
 
     return GNEVTOK;  // Everything is OK
 }

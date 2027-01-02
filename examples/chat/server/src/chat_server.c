@@ -10,8 +10,21 @@ int main(
 {
     printf("Hello from server of chat example\n");
 
+    struct AppContext ctx = {0};
+
     // NOTE: Creating the server in TCP mode, listening on port 4242
     gnServer * server = gnServer_create(4242, gnTCP);
+
+    ctx.server = server;
+
+    // NOTE: Setting the output of servers logs
+    gnServer_setLogOutput(server, stderr);
+
+    // NOTE: Setting the level to log
+    gnServer_setLogLevel(server, gnLogTrace);
+
+    // NOTE: Setting the "userPtr" (eg a generic ptr the user can retreive from a "gnServer *")
+    gnServer_setUserPtr(server, &ctx);
 
     // NOTE: Setting the callback the server will call when a new connection is etablished
     gnServer_setOnConnect(server, chat_cb_on_connect);
