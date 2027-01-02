@@ -14,6 +14,27 @@ Je n'ai pas encore eu le temps d'écrire l'usage "complet" de la GNet, mais en g
 WIP
 ```
 
+## Requirements & installation
+### Avant de commencer
+Il vous faudra les choses suivantes:
+<details>
+
+<summary>Criterion (pour les tests uniquement)</summary>
+
+```sh
+apt install libcriterion-dev
+```
+
+</details>
+
+### Ensuite
+Téléchargez Ginette depuis son repo, et installez-la
+```sh
+git clone https://github.com/GauthierMalfilatre/Ginette.git
+cd Ginette
+make install
+```
+
 ## Feats
 La kronknet est utilisée dans ces projets:
 - [Zappy](https://github.com/GauthierMalfilatre/Zappy/), un projet Epitech
