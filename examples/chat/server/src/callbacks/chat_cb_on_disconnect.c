@@ -1,4 +1,4 @@
-#include "gnet/callback/callback.h"
+#include "gnet/server/server.h"
 #include "gnet/connection/connection.h"
 #include "gnet/macros/errdef.h"
 #include <stdio.h>
@@ -7,7 +7,7 @@
 
 // NOTE: This callback is called each time a connection is lost (disconnectiong, idling (->udp), ...)
 int chat_cb_on_disconnect(
-    __attribute__((unused)) gnServer * server,
+    gnServer * server,
     gnConnection * connection
 )
 {
@@ -21,6 +21,9 @@ int chat_cb_on_disconnect(
     
     gnRBuff_destroy(user->buff);
     free(user);
+
+    struct AppContext * ctx = gnServer_getUserPtr(server);
+    --ctx->nusers;
 
     return GNEVTOK;  // Everything is OKKKK
 }

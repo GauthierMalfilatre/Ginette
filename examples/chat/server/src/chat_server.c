@@ -1,5 +1,6 @@
 #include "gnet/callback/callback.h"
 #include "gnet/server/server.h"
+#include "gnet/connection/connection.h"
 #include <stdio.h>
 #include "../include/chat_server.h"
 
@@ -39,7 +40,11 @@ int main(
     gnServer_setOnWrite(server, chat_cb_on_write);
 
     // NOTE: Running the server until it stop (a server is meant to stay on "forever"...)
-    gnServer_run(server);
+    while (gnServer_isRunning(server)) {
+        // NOTE: You can calculate the timeout (timeout = fixed_tickrate - time_of_this_iteration (or smth like that))
+        gnServer_runOnce(server, -1);
+        chat_iterate_once(&ctx, server);
+    }
 
     // NOTE: Cleaning up server. User Ptr are not free'd!
     gnServer_destroy(server);

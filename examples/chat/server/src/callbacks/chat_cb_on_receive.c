@@ -23,7 +23,8 @@ int chat_cb_on_receive(
         (const char*)data
     );
 
-    
+    // NOTE: Pushing data into ring buffer to send later to other users
+    gnRBuff_push(user->buff, data, size);
 
     return GNEVTOK;  // Everything is OK
 }

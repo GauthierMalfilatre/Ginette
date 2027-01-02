@@ -26,3 +26,6 @@ int chat_cb_on_connect(gnServer * server, gnConnection * connection);
 int chat_cb_on_receive(gnConnection * connection, const void * data, size_t size);
 int chat_cb_on_disconnect(gnServer * server, gnConnection * connection);
 int chat_cb_on_write(gnConnection * connection);
+
+// NOTE: Just for clean main loop
+int chat_iterate_once(struct AppContext * ctx, gnServer * server);
